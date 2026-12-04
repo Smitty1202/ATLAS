@@ -45,6 +45,9 @@ pub struct SolveRequest {
     pub required_passives: Vec<String>,
     pub max_steps: Option<u32>,
     pub include_wild: Option<bool>,
+    /// Require a new Pal for a workforce shortage, without excluding owned parents.
+    #[serde(default)]
+    pub require_new_pal: bool,
     pub max_irrelevant: Option<u8>,
     #[serde(default)]
     pub catching: Catching,
@@ -332,6 +335,7 @@ fn build_request(
     if let Some(setup) = req.setup {
         cfg.setup = setup;
     }
+    cfg.require_new_pal = req.require_new_pal;
     cfg.surgery = req.surgery.clone();
     cfg.gender_reverser = req.gender_reverser;
     cfg.skill_fruit = req.skill_fruit;

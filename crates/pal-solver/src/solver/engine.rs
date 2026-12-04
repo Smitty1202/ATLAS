@@ -894,6 +894,13 @@ fn solve_core(
     let mut ws = WorkingSet::new();
     let mut results: Vec<SolvedRef> = Vec::new();
     for r in &initial {
+        // A missing roster slot needs another Pal. Keep owned seeds as parents,
+        // but do not let an owned root displace breeding results or suppress
+        // catch fallback (including when surgery could upgrade that root).
+        if cfg.require_new_pal && matches!(r, PalRef::Owned(_)) {
+            ws.insert(r.clone());
+            continue;
+        }
         // Zero-step owned/wild seeds can satisfy directly — surgery-aware
         // (passives) AND fruit-aware (moves): an owned target-species pal missing
         // a few required passives, and/or carrying the threaded move / needing a

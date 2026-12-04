@@ -5,11 +5,11 @@ import type { PassivePreset } from "./passive-presets";
 
 export const BIBLE_SOURCE = "Base Building & Breeding Bible v1.0.3 Rev1 · 2026-09-05";
 export const BIBLE_PRESETS: PassivePreset[] = [
-  {name:"WT-W24",passives:["Demon's Hand","Remarkable Craftsmanship","Artisan","Insomnia"]},
-  {name:"WT-WN",passives:["Demon's Hand","Remarkable Craftsmanship","Artisan","Work Slave"]},
+  {name:"WT-W24",passives:["Demon’s Hand","Remarkable Craftsmanship","Artisan","Insomnia"]},
+  {name:"WT-WN",passives:["Demon’s Hand","Remarkable Craftsmanship","Artisan","Work Slave"]},
   {name:"NW-W24",passives:["Remarkable Craftsmanship","Artisan","Work Slave","Insomnia"]},
   {name:"NW-WN",passives:["Remarkable Craftsmanship","Artisan","Work Slave","Serious"]},
-  {name:"WT-R24",passives:["Ranch Master","Demon's Hand","Remarkable Craftsmanship","Insomnia"]},
+  {name:"WT-R24",passives:["Ranch Master","Demon’s Hand","Remarkable Craftsmanship","Insomnia"]},
   {name:"NW-R24",passives:["Ranch Master","Remarkable Craftsmanship","Artisan","Insomnia"]},
   {name:"TR-WT",passives:["Dimensional Leap","Swift","Runner","Insomnia"]},
   {name:"TR-NW",passives:["Legend","Swift","Runner","Insomnia"]},
