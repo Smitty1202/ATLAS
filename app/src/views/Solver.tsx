@@ -21,6 +21,7 @@ import {
 import { PalIcon, Tag } from "../components/primitives";
 import { PassiveStrip } from "../components/passive-strip";
 import { PassivePicker } from "../components/passive-picker";
+import { PassivePresets } from "../components/passive-presets";
 import { MovePicker } from "../components/move-picker";
 import { PinPicker, MAX_PINS } from "../components/pin-picker";
 import {
@@ -1239,6 +1240,8 @@ export default function Solver() {
           onAdd={(name) => setPassives((p) => (p.includes(name) ? p : [...p, name]))}
           onRemove={removePassive}
         />
+
+        <PassivePresets selected={passives} onApply={setPassives} />
 
         <div className="flex flex-col gap-1.5">
           <span className="font-mono text-[11px] uppercase tracking-wider text-ink-faint">
