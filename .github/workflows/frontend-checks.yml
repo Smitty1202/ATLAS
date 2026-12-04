@@ -4,7 +4,9 @@ on:
   pull_request:
   push:
     branches:
-      - feature/passive-trait-presets
+      - main
+      - 'release/**'
+      - 'feature/**'
 
 permissions:
   contents: read
