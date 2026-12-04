@@ -3,7 +3,17 @@
 Notable changes per release, newest first. Dates are ship dates unless a
 version is marked Unreleased.
 
-## [0.7.0] - 2026-12-04
+## [0.7.1] - 2026-12-04
+
+### Fixed
+- Use the supported asynchronous native dialog API for all Base Planner confirmation actions on Windows. Wait for explicit acceptance before replacing a template or Solver queue, importing or clearing a plan, removing a base, or replacing suggested resource tags.
+- Cancelled or rejected confirmations preserve existing data; failures are reported inline rather than escaping as unhandled promise rejections.
+- Log unexpected background rejection details locally for troubleshooting.
+- Add regression tests for pending, accepted, cancelled, rejected and no-confirmation actions.
+
+The v0.7.0 draft was withheld after desktop smoke testing identified the dialog issue. Re-test the corrected Windows installer before publishing v0.7.1.
+
+## [0.7.0] - 2026-12-04 (unpublished draft)
 
 ### Added — Base Planner
 - New Base Planner workspace with four editable six-base and ten-base empire templates, with and without World Tree acquisitions, based on the Base Building & Breeding Bible v1.0.3 Rev1 (September 5, 2026 research cutoff).
