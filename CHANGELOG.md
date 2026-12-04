@@ -3,6 +3,14 @@
 Notable changes per release, newest first. Dates are ship dates unless a
 version is marked Unreleased.
 
+## [0.6.1] - 2026-12-04
+
+### Added
+- Save and recall named Passive Trait presets directly in the Breeding Planner. Each preset contains one to four distinct target passives and is reusable across species, worlds, and players.
+- Update, rename, duplicate, and delete saved presets; changes persist locally between sessions.
+- Import and export presets as versioned JSON for transfers between ATLAS installations, with duplicate-name protection and validation against the current pal-facing passive catalog.
+- Added frontend unit tests and automated frontend build checks. Existing breeding solver behavior is unchanged.
+
 ## [0.6.0] - 2026-09-12
 
 ### Added

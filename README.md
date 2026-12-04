@@ -14,7 +14,7 @@ opened **read-only**; ATLAS never writes Palworld save files.
 |---|---|
 | Product | Smitty's ATLAS |
 | Expansion | Advanced Tracking, Location, Analysis & Statistics |
-| Current version | 0.1.0 |
+| Current version | 0.6.1 |
 | Repository | <https://github.com/Smitty1202/ATLAS> |
 | Imported baseline | Pal Lab v1.10.1 (`e21ec37f643e2ca913cbf2de4f5898bc5fef70d5`) |
 
@@ -161,9 +161,8 @@ stored unless you explicitly opt into the OS credential vault.
 
 ## What's New
 
-The current ATLAS development version is **0.1.0**. This slice establishes the
-ATLAS product identity, independent version history, and update checks against
-`Smitty1202/ATLAS`.
+ATLAS **0.6.1** adds reusable named Passive Trait presets to the Breeding Planner,
+including local persistence, preset management, and JSON import/export between installations.
 
 Older entries in [`CHANGELOG.md`](CHANGELOG.md) are inherited Pal Lab release
 history from the imported upstream baseline and remain historically accurate.
