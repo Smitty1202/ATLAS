@@ -1,4 +1,5 @@
 import type { EmpirePlan, WorkerTarget } from "./base-templates";
+import { validLogistics } from "./base-logistics";
 export const BASE_PLAN_KEY = "atlas.basePlanner.v1";
 
 export function blankPlan():EmpirePlan { return {name:"Custom empire",source:"Custom plan",bases:[],reserves:[]}; }
@@ -40,6 +41,7 @@ export function decodePlan(raw:string):EmpirePlan {
     !Array.isArray(p.reserves)||!p.reserves.every(validWorker)) throw Error("Invalid base plan.");
   for(const b of p.bases) {
     if(!record(b)||typeof b.name!=="string"||typeof b.notes!=="string"||
+      (b.logistics!==undefined&&!validLogistics(b.logistics))||
       typeof b.capacity!=="number"||!Number.isInteger(b.capacity)||b.capacity<1||b.capacity>50||
       !Array.isArray(b.workers)||!b.workers.every(validWorker)||!Array.isArray(b.checklist)||
       !b.checklist.every(c=>record(c)&&typeof c.label==="string"&&typeof c.done==="boolean")) throw Error("Invalid base entry.");

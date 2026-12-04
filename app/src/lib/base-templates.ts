@@ -2,6 +2,7 @@
 // research cutoff 2026-09-05, pp. 4–11, 22, 26–30.
 // Recommendations, not game data or measured production rates.
 import type { PassivePreset } from "./passive-presets";
+import { suggestedLogistics, type BaseLogistics } from "./base-logistics";
 
 export const BIBLE_SOURCE = "Base Building & Breeding Bible v1.0.3 Rev1 · 2026-09-05";
 export const BIBLE_PRESETS: PassivePreset[] = [
@@ -28,6 +29,7 @@ export interface BaseTarget {
   capacity: number;
   workers: WorkerTarget[];
   notes: string;
+  logistics?: BaseLogistics;
   checklist: {label: string; done: boolean}[];
 }
 export interface EmpirePlan {
@@ -52,7 +54,7 @@ function target([species,quantity,role,preset]: Row): WorkerTarget {
   return {species,quantity,role,preset,flexible:species === ""};
 }
 function base(name:string, notes:string, rows: Row[]): BaseTarget {
-  return {...emptyBase(name), notes, workers:rows.map(target)};
+  return {...emptyBase(name), notes, workers:rows.map(target), logistics:suggestedLogistics(name)};
 }
 export function createTemplate(id: TemplateId): EmpirePlan {
   const wt=id.endsWith("-wt"), ten=id.startsWith("10");
