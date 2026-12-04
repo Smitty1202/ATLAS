@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import WorkforcePanel from "./base-planner/workforce-panel";
 import { invoke } from "../lib/tauri";
 import type { NamedEntry, PassiveEntry } from "../lib/types";
 import { BIBLE_PRESETS, BIBLE_SOURCE, TEMPLATE_OPTIONS, createTemplate, emptyBase, type EmpirePlan, type TemplateId, type WorkerTarget } from "../lib/base-templates";
@@ -85,7 +86,7 @@ export default function BasePlanner(){
   }
   return <div className="h-full overflow-y-auto p-5 text-ink">
     <div className="mx-auto max-w-6xl space-y-4">
-      <header><div className="font-mono text-xs uppercase tracking-widest text-amber">Empire management</div><h1 className="font-display text-2xl font-bold">Base Planner</h1><p className="text-sm text-ink-dim">Plan your desired workforce. This version tracks targets manually; it does not inspect buildings or assign Pals in your save.</p></header>
+      <header><div className="font-mono text-xs uppercase tracking-widest text-amber">Empire management</div><h1 className="font-display text-2xl font-bold">Base Planner</h1><p className="text-sm text-ink-dim">Plan your desired workforce and compare it with your loaded save. Construction is tracked manually; ATLAS never changes game assignments.</p></header>
       {error&&<p role="alert" className="rounded border border-bad/50 p-2 text-sm text-bad">{error}</p>}
       {notice&&<p role="status" className="text-sm text-ink-dim">{notice}</p>}
       {catalogWarning&&<p className="text-xs text-amber">{catalogWarning}</p>}
@@ -124,6 +125,7 @@ export default function BasePlanner(){
           </>:<p className="text-sm text-ink-dim">Load a Bible template or add your first base.</p>}
         </section>
       </div>
+      <WorkforcePanel plan={plan} presetRevision={customPresets.join("\n")} />
       <section className={panel+" space-y-2"}><h2 className="font-display font-semibold">Rotation / reserve pool</h2><p className="text-xs text-ink-dim">Named reserve/pool bodies: {total.reserves}. Flexible active slots may draw from these bodies; do not add both counts blindly.</p><WorkerRows rows={plan.reserves} onChange={reserves=>save({...plan,reserves})} catalog={catalog} presetNames={presetNames}/></section>
       <section className={panel+" space-y-2"}><h2 className="font-display font-semibold">Procurement targets</h2><p className="text-xs text-ink-dim">Totals by species, not save ownership or finished-passive counts. Flexible slots are separate. No condensation fodder included.</p>
         <table className="w-full text-sm"><thead className="text-left text-xs text-ink-faint"><tr><th>Species</th><th>Named active</th><th>Reserve / pool</th></tr></thead><tbody>{total.rows.map(r=><tr key={r.species} className="border-t border-line"><td className="py-1.5">{r.species}</td><td>{r.active}</td><td>{r.reserve}</td></tr>)}</tbody></table>
