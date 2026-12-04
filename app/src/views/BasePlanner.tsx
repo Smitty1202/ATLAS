@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import WorkforcePanel from "./base-planner/workforce-panel";
+import { BaseLogisticsPanel, EmpireLogisticsPanel } from "./base-planner/logistics-panel";
 import { invoke } from "../lib/tauri";
 import type { NamedEntry, PassiveEntry } from "../lib/types";
 import { BIBLE_PRESETS, BIBLE_SOURCE, TEMPLATE_OPTIONS, createTemplate, emptyBase, type EmpirePlan, type TemplateId, type WorkerTarget } from "../lib/base-templates";
@@ -120,11 +121,13 @@ export default function BasePlanner(){
           <div className="text-xs uppercase tracking-wider text-ink-faint">Species / quantity / role / preset</div>
           <WorkerRows rows={selected.workers} onChange={workers=>updateBase({workers})} catalog={catalog} presetNames={presetNames}/>
           <label className="block text-xs text-ink-dim">Structures and operating notes<textarea className={input+" mt-1 block w-full"} rows={3} value={selected.notes} onChange={e=>updateBase({notes:e.currentTarget.value})}/></label>
+          <BaseLogisticsPanel key={index} base={selected} onChange={logistics=>updateBase({logistics})}/>
           <h3 className="font-semibold">Commissioning checklist (manual)</h3>
           <div className="grid grid-cols-2 gap-2">{selected.checklist.map((c,i)=><label key={i} className="flex gap-2 text-xs text-ink-dim"><input type="checkbox" checked={c.done} onChange={e=>updateBase({checklist:selected.checklist.map((x,j)=>j===i?{...x,done:e.currentTarget.checked}:x)})}/>{c.label}</label>)}</div>
           </>:<p className="text-sm text-ink-dim">Load a Bible template or add your first base.</p>}
         </section>
       </div>
+      <EmpireLogisticsPanel plan={plan}/>
       <WorkforcePanel plan={plan} presetRevision={customPresets.join("\n")} />
       <section className={panel+" space-y-2"}><h2 className="font-display font-semibold">Rotation / reserve pool</h2><p className="text-xs text-ink-dim">Named reserve/pool bodies: {total.reserves}. Flexible active slots may draw from these bodies; do not add both counts blindly.</p><WorkerRows rows={plan.reserves} onChange={reserves=>save({...plan,reserves})} catalog={catalog} presetNames={presetNames}/></section>
       <section className={panel+" space-y-2"}><h2 className="font-display font-semibold">Procurement targets</h2><p className="text-xs text-ink-dim">Totals by species, not save ownership or finished-passive counts. Flexible slots are separate. No condensation fodder included.</p>
