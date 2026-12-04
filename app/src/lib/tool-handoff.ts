@@ -13,7 +13,7 @@ export interface IvTargets {
 
 export interface SolverHandoff {
   destination: "solver";
-  source: "pal-intelligence";
+  source: "pal-intelligence" | "base-planner";
   subject: HandoffSubject;
   requiredPassives: string[];
   reason: string;
@@ -51,7 +51,7 @@ function cleanReason(reason: string | undefined, fallback: string): string {
 
 export function buildSolverHandoff(
   subject: HandoffSubject | null,
-  options: { requiredPassives?: string[]; reason?: string } = {},
+  options: { requiredPassives?: string[]; reason?: string; source?: SolverHandoff["source"] } = {},
 ): SolverHandoff | null {
   const clean = cleanSubject(subject);
   if (!clean) return null;
@@ -64,7 +64,7 @@ export function buildSolverHandoff(
   ];
   return {
     destination: "solver",
-    source: "pal-intelligence",
+    source: options.source ?? "pal-intelligence",
     subject: clean,
     requiredPassives,
     reason: cleanReason(
