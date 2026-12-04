@@ -752,7 +752,7 @@ function QueueResults({
       </div>
       <div className="border-b border-line-soft bg-abyss/40 px-4 py-1.5">
         <span className="text-[12px] leading-relaxed text-ink-faint">
-          Each target&rsquo;s plan assumes the previous targets were bred first.
+          Each target&rsquo;s plan assumes the previous targets were bred first. Combined effort covers representative recipes only, not procurement quantities.
         </span>
       </div>
       <div className="flex-1 overflow-auto px-4 py-4">
@@ -904,9 +904,12 @@ export default function Solver() {
   // targets first and later, deeper targets can reuse them.
   useEffect(() => {
     if (queueSeed === null) return;
-    setQueue(queueSeed.map((spec) => ({ id: crypto.randomUUID(), spec })));
+    const entries = queueSeed.map(({ plannedQuantity, ...spec }) => ({ id: crypto.randomUUID(), spec, ...(plannedQuantity !== undefined ? { plannedQuantity } : {}) }));
+    setQueue(entries);
     clearQueueSeed();
-    void solveQueue(queueSeed);
+    // Procurement batches are reviewed first; the existing dex handoff still auto-solves.
+    if (entries.some(e => e.plannedQuantity !== undefined)) clearQueue();
+    else void solveQueue(entries.map(e => e.spec));
   }, [queueSeed, clearQueueSeed, solveQueue]);
 
   // Persist the queue so it survives restarts (entries store the request only).
