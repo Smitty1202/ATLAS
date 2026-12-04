@@ -1,0 +1,23 @@
+name: Frontend checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - feature/passive-trait-presets
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun test
+      - run: bun run build
