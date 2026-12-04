@@ -62,8 +62,7 @@ export function PassivePresets({
 
   function checked(preset: PassivePreset) {
     if (!available) throw new Error("Passive catalog is not ready.");
-    validatePresetTraits(preset, available);
-    return preset;
+    return validatePresetTraits(preset, available);
   }
 
   function persist(next: PassivePreset[]) {
@@ -145,8 +144,7 @@ export function PassivePresets({
 
   function importAll() {
     attempt(() => {
-      const incoming = decodePresets(transfer);
-      incoming.forEach(checked);
+      const incoming = decodePresets(transfer).map(checked);
       persist(mergePresets(presets, incoming));
       setMessage("Presets imported. Existing presets were preserved.");
     });

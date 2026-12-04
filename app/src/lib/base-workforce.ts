@@ -1,5 +1,5 @@
 import type { EmpirePlan, WorkerTarget } from "./base-templates";
-import type { PassivePreset } from "./passive-presets";
+import { resolvePassiveName, type PassivePreset } from "./passive-presets";
 import type { NamedEntry, OwnedPal, PassiveEntry } from "./types";
 import { hexGuid } from "../components/palbox/selectors";
 
@@ -38,7 +38,8 @@ export function writeReservations(ids:readonly string[],storage:StorageLike=loca
 export function analyzeWorkforce(plan:EmpirePlan,owned:readonly OwnedPal[],species:readonly NamedEntry[],passives:readonly PassiveEntry[],presets:readonly PassivePreset[],protectedIds:ReadonlySet<string>,includeParty=false):WorkforceResult {
   const speciesIds=new Map(species.map(s=>[s.name,s.id]));
   const passiveIds=new Map(passives.filter(p=>p.pal_facing).map(p=>[p.name,p.id]));
-  const presetByName=new Map(presets.map(p=>[p.name.trim().toLowerCase(),p.passives]));
+  const availableNames=new Set(passiveIds.keys());
+  const presetByName=new Map(presets.map(p=>[p.name.trim().toLowerCase(),p.passives.map(n=>resolvePassiveName(n,availableNames)??n)]));
   const distinct=new Map<string,OwnedPal>();
   for(const p of owned)if(!p.is_human&&!distinct.has(instanceKey(p)))distinct.set(instanceKey(p),p);
   const protectedCount=[...distinct.keys()].filter(id=>protectedIds.has(id)).length;
