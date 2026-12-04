@@ -1,3 +1,5 @@
+import {useState} from "react";
+import {confirmAction} from "../../lib/confirm-action";
 import type {BaseTarget,EmpirePlan} from "../../lib/base-templates";
 import {analyzeLogistics,baseRequirements,resourceNeeds,suggestedLogistics,RESOURCES,STRUCTURES,type BaseLogistics,type Resource,type Structure} from "../../lib/base-logistics";
 
@@ -7,6 +9,7 @@ const labels={capacity:"Capacity",recommendation:"Review",unknown:"Not recorded"
 
 export function BaseLogisticsPanel({base,onChange}:{base:BaseTarget;onChange:(next:BaseLogistics)=>void}){
   const data=base.logistics??{},counts=data.counts??{}, req=baseRequirements(base),checks=analyzeLogistics(base);
+  const [actionError,setActionError]=useState("");
   const main:Structure[]=["ranches","breedingFarms","beds","springs","guildChests","feedBoxes","generators","ancientGenerators","accumulators","monitoringStands","coldStorage"];
   function changeCount(key:Structure,value:string){
     const next={...counts};
@@ -22,6 +25,7 @@ export function BaseLogisticsPanel({base,onChange}:{base:BaseTarget;onChange:(ne
   }
   return <details open className="rounded-md border border-line p-3 space-y-3">
     <summary className="cursor-pointer font-semibold">Logistics &amp; Infrastructure</summary>
+    {actionError&&<p role="alert" className="text-xs text-bad">{actionError}</p>}
     <p className="text-xs text-ink-dim">Manual counts, not save-detected buildings. Blank means unknown; enter 0 to record absence. Targets use planned job roles and Bible v1.0.3 recommendations, not measured throughput.</p>
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 text-xs">{[["Ranchers",req.ranchers],["Ranches needed",req.ranches],["Breeding parents",req.parents],["Farms needed",req.breedingFarms]].map(([name,n])=><div key={name} className="rounded border border-line bg-abyss p-2"><div className="text-ink-faint">{name}</div><strong className="text-lg text-amber">{n}</strong></div>)}</div>
     <label className="flex items-center gap-2 text-xs text-ink-dim">Local electrical load <select className={input} value={data.power??"unknown"} onChange={e=>onChange({...data,power:e.currentTarget.value as BaseLogistics["power"]})}><option value="unknown">Not assessed</option><option value="needed">Power needed</option><option value="not-needed">No power needed</option></select></label>
@@ -30,7 +34,7 @@ export function BaseLogisticsPanel({base,onChange}:{base:BaseTarget;onChange:(ne
     <div className="space-y-1"><h4 className="text-sm font-semibold">Infrastructure review</h4>
       {checks.length===0?<p className="text-xs text-ink-dim">No issues in recorded checks. This is not a complete base audit.</p>:checks.map(c=><div key={c.id} className={"text-xs "+tones[c.level]}><strong>{labels[c.level]}:</strong> {c.message}</div>)}
     </div>
-    <details><summary className="cursor-pointer text-sm font-semibold">Resource inputs &amp; outputs</summary><p className="text-xs text-ink-dim my-2">Declare planned material flows; Guild Chest stock is shared, electricity is not. These tags do not measure stock or delivery.</p><button type="button" className="mb-2 rounded border border-line px-2 py-1 text-xs text-ink-dim hover:text-amber" onClick={()=>{const suggested=suggestedLogistics(base.name);if(window.confirm("Replace resource tags with suggestions based on the current base name? Structure counts and electrical settings will stay unchanged."))onChange({...data,inputs:suggested.inputs,outputs:suggested.outputs});}}>Use suggested resource tags</button><div className="grid grid-cols-2 gap-2">{(["inputs","outputs"] as const).map(field=><div key={field}><h4 className="text-xs font-semibold capitalize">{field}</h4>{RESOURCES.map(r=><label key={r} className="flex items-center gap-2 py-1 text-xs"><input type="checkbox" checked={(data[field]??[]).includes(r)} onChange={e=>toggle(field,r,e.currentTarget.checked)}/>{r}</label>)}</div>)}</div></details>
+    <details><summary className="cursor-pointer text-sm font-semibold">Resource inputs &amp; outputs</summary><p className="text-xs text-ink-dim my-2">Declare planned material flows; Guild Chest stock is shared, electricity is not. These tags do not measure stock or delivery.</p><button type="button" className="mb-2 rounded border border-line px-2 py-1 text-xs text-ink-dim hover:text-amber" onClick={()=>{const suggested=suggestedLogistics(base.name);setActionError("");void confirmAction("Replace resource tags with suggestions based on the current base name? Structure counts and electrical settings will stay unchanged.",()=>onChange({...data,inputs:suggested.inputs,outputs:suggested.outputs}),setActionError);}}>Use suggested resource tags</button><div className="grid grid-cols-2 gap-2">{(["inputs","outputs"] as const).map(field=><div key={field}><h4 className="text-xs font-semibold capitalize">{field}</h4>{RESOURCES.map(r=><label key={r} className="flex items-center gap-2 py-1 text-xs"><input type="checkbox" checked={(data[field]??[]).includes(r)} onChange={e=>toggle(field,r,e.currentTarget.checked)}/>{r}</label>)}</div>)}</div></details>
   </details>;
 }
 export function EmpireLogisticsPanel({plan}:{plan:EmpirePlan}){

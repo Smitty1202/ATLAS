@@ -1,4 +1,5 @@
 import {useEffect,useMemo,useState} from "react";
+import {confirmAction} from "../../lib/confirm-action";
 import {invoke} from "../../lib/tauri";
 import type {OwnedPal,ReversePair} from "../../lib/types";
 import type {WorkforceSlot} from "../../lib/base-workforce";
@@ -14,6 +15,7 @@ export default function ProcurementPanel({slots,owned,onQueue}:{slots:WorkforceS
   const [failed,setFailed]=useState<string[]>([]);
   const [loading,setLoading]=useState(false);
   const [includeWild,setIncludeWild]=useState(false);
+  const [actionError,setActionError]=useState("");
   const idsKey=JSON.stringify([...new Set(projects.map(p=>p.speciesId))].sort());
   useEffect(()=>{
     let live=true;
@@ -35,6 +37,7 @@ export default function ProcurementPanel({slots,owned,onQueue}:{slots:WorkforceS
   return <div className="rounded-md border border-line bg-abyss/40 p-3 space-y-2">
     <h3 className="font-display font-semibold">Procurement &amp; Breeding Projects</h3>
     <p className="text-xs text-ink-dim">Grouped deficits across all bases. A project represents one breeding recipe and its desired number of trait-ready workers. The Solver estimates a representative recipe only; quantity is not included in its egg or time estimates. Partial candidates may be repairable instead of requiring new births. Unconfigured, unverified and flexible targets are excluded.</p>
+    {actionError&&<p role="alert" className="text-xs text-bad">{actionError}</p>}
     {loading&&<p className="text-xs text-ink-faint">Checking current breeding pairs…</p>}
     {failed.length>0&&<p className="text-xs text-amber">{failed.length} species could not be checked; routes remain unverified.</p>}
     {projects.length===0?<p className="text-sm text-ink-faint">No configured worker deficits.</p>:<>
@@ -51,7 +54,7 @@ export default function ProcurementPanel({slots,owned,onQueue}:{slots:WorkforceS
         })}</tbody></table>
       </div>
       <label className="block text-xs text-ink-dim"><input type="checkbox" checked={includeWild} onChange={e=>setIncludeWild(e.currentTarget.checked)}/> Allow wild-catch assistance in queued recipes</label>
-      <button className={btn} disabled={!chosen.length||loading} onClick={()=>{if(window.confirm("Replace the current Solver queue with "+chosen.length+" worker projects? Review the recipes before solving."))onQueue(chosen.map(p=>projectSeed(p,includeWild)));}}>Prepare Solver queue · {chosen.length} projects / {quantity} workers</button>
+      <button className={btn} disabled={!chosen.length||loading} onClick={()=>{setActionError("");void confirmAction("Replace the current Solver queue with "+chosen.length+" worker projects? Review the recipes before solving.",()=>onQueue(chosen.map(p=>projectSeed(p,includeWild))),setActionError);}}>Prepare Solver queue · {chosen.length} projects / {quantity} workers</button>
       <p className="text-xs text-ink-faint">Self-only warnings describe currently listed pairs; they do not prove passive inheritance or catch availability. Review the Solver result before committing to a route.</p>
     </>}
   </div>;

@@ -19,7 +19,11 @@ The four Bible templates are editable planning recommendations for Palworld v1.0
 2. Edit base, worker, and capacity; check capacity warning, construction checklist,
    resource tags and manual counts; distinguish blank (unknown) from zero.
 3. Export plan JSON, reload ATLAS, confirm persistence; import into another
-   installation and confirm the same edited plan. Confirm replacement prompts.
+   installation and confirm the same edited plan. On Windows, verify the native
+   confirmation appears when replacing templates, importing, starting a blank
+   plan, removing a base, changing suggested resource tags, and replacing the
+   Solver queue. Cancel must preserve the prior data; accept must apply once.
+   Neither response may produce a background-task failure toast.
 4. Install Bible preset pack; open Solver and apply WT-W24. Verify Demon’s Hand
    appears using catalog spelling. Import a straight-apostrophe version of the
    same preset; confirm it does not create a duplicate or overwrite custom traits.
