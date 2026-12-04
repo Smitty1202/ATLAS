@@ -4,6 +4,7 @@ import SaveInspector from "./views/SaveInspector";
 import Progress from "./views/Progress";
 import PalIntelligence from "./views/PalIntelligence";
 import Solver from "./views/Solver";
+import BasePlanner from "./views/BasePlanner";
 import Paldex from "./views/Paldex";
 import IvLab from "./views/IvLab";
 import MapView from "./views/map/MapView";
@@ -52,6 +53,8 @@ function NavIcon({ view }: { view: View }) {
         <path d="M3 7l9 4 9-4M12 11v10" />
       </svg>
     );
+  if (view === "baseplanner")
+    return <svg {...common}><path d="M3 21V10l6 3V9l6 4V3h4l2 18Z"/><path d="M7 17h2m4 0h2m4 0h1"/></svg>;
   if (view === "solver")
     return (
       <svg {...common}>
@@ -111,6 +114,7 @@ const NAV: { id: View; label: string; hint: string }[] = [
   { id: "progress", label: "Progress", hint: "Dashboard" },
   { id: "intel", label: "Pal Intelligence", hint: "Inventory" },
   { id: "solver", label: "Solver", hint: "Breeding plans" },
+  { id: "baseplanner", label: "Base Planner", hint: "Empire management" },
   { id: "ivlab", label: "IV Lab", hint: "Stat breeding" },
   { id: "paldex", label: "Pal-dex", hint: "Reference" },
   { id: "worldmap", label: "World Map", hint: "Explore" },
@@ -1240,6 +1244,7 @@ function Shell() {
             {view === "progress" && <Progress />}
             {view === "intel" && <PalIntelligence />}
             {view === "solver" && <Solver />}
+            {view === "baseplanner" && <BasePlanner />}
             {view === "ivlab" && <IvLab />}
             {view === "paldex" && <Paldex />}
             {view === "worldmap" && <MapView />}

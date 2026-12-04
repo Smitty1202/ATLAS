@@ -45,7 +45,7 @@ import type { SolveSpec } from "./lib/use-solve";
 import { handoffView, type ToolHandoff } from "./lib/tool-handoff";
 import { hexGuid } from "./components/palbox/selectors";
 
-export type View = "save" | "progress" | "intel" | "solver" | "paldex" | "ivlab" | "worldmap";
+export type View = "save" | "progress" | "intel" | "solver" | "paldex" | "ivlab" | "worldmap" | "baseplanner";
 
 export type MapFocusFilter =
   | "fastTravel"
