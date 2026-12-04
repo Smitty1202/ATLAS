@@ -37,7 +37,7 @@ test("all templates round-trip and produce canonical grouped queue targets using
    expect(result.slots).toHaveLength(procurement(p).active);
    expect(result.slots.some(s=>s.status==="unverified")).toBe(false);
    const projects=groupProjects(result.slots);
-   expect(projects.length).toBeGreaterThan(0);
+   expect(projects.length > 0).toBe(true);
    for(const project of projects){
      const seed=projectSeed(project,false);
      expect(names.has(seed.target_species)).toBe(true);
