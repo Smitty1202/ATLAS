@@ -73,8 +73,8 @@ export default function BasePlanner(){
   function installPresets(){
     try{
       if(!passives)throw Error("Passive catalog is not ready.");
-      for(const p of BIBLE_PRESETS)validatePresetTraits(p,passives);
-      const next=mergePresets(readPresets(),BIBLE_PRESETS);
+      const incoming=BIBLE_PRESETS.map(p=>validatePresetTraits(p,passives));
+      const next=mergePresets(readPresets(),incoming);
       writePresets(next);setCustomPresets(next.map(p=>p.name));setError("");setNotice("Bible preset pack installed in the Breeding Planner. Existing presets preserved.");
     }catch(e){setError(message(e));}
   }
