@@ -117,7 +117,7 @@ export function suggestedLogistics(name:string):BaseLogistics{
   const inputs:Resource[]=[], outputs:Resource[]=[];
   let power:BaseLogistics["power"]="unknown";
   if(name.startsWith("HQ")||name.startsWith("Metallurgy")||name.startsWith("Medicine")){
-    inputs.push("Ore / minerals","Wood / fiber","Utility Ranch materials","Crude oil");power="needed";
+    inputs.push("Ore / minerals","Wood / fiber","Crude oil");power="needed";
   }
   if(name.startsWith("Mining"))outputs.push("Ore / minerals");
   if(name.startsWith("Lumber")||name.includes("+ Lumber"))outputs.push("Wood / fiber");
@@ -125,6 +125,13 @@ export function suggestedLogistics(name:string):BaseLogistics{
   if(name.startsWith("Cake Ranch")){inputs.push("Cake crops");outputs.push("Cake");}
   if(name.startsWith("Breeding"))inputs.push("Cake");
   if(name.includes("Utility Ranch"))outputs.push("Utility Ranch materials");
-  if(name.includes("Oil /")){outputs.push("Crude oil");power="needed";}
+  if(name.includes("Oil /")){inputs.push("Ore / minerals");outputs.push("Crude oil");power="needed";}
+  // The Bible describes crop and utility Ranch supplies as empire-wide.
+  // Tags are suggested dependencies, not requirements for actual machines.
+  const templateNames=["HQ /","Metallurgy /","Mining","Lumber /","Crops /","Agriculture /","Cake Ranch /","Breeding /","Medicine /","Utility Ranch","Oil /"];
+  if(templateNames.some(prefix=>name.startsWith(prefix))) {
+    if(!outputs.includes("Work-food crops"))inputs.push("Work-food crops");
+    if(!outputs.includes("Utility Ranch materials"))inputs.push("Utility Ranch materials");
+  }
   return {inputs,outputs,power};
 }

@@ -1,5 +1,5 @@
 import type {BaseTarget,EmpirePlan} from "../../lib/base-templates";
-import {analyzeLogistics,baseRequirements,resourceNeeds,RESOURCES,STRUCTURES,type BaseLogistics,type Resource,type Structure} from "../../lib/base-logistics";
+import {analyzeLogistics,baseRequirements,resourceNeeds,suggestedLogistics,RESOURCES,STRUCTURES,type BaseLogistics,type Resource,type Structure} from "../../lib/base-logistics";
 
 const input="rounded border border-line bg-abyss px-2 py-1 text-sm text-ink";
 const tones={capacity:"text-bad",recommendation:"text-amber",unknown:"text-ink-faint",note:"text-ink-dim"};
@@ -30,7 +30,7 @@ export function BaseLogisticsPanel({base,onChange}:{base:BaseTarget;onChange:(ne
     <div className="space-y-1"><h4 className="text-sm font-semibold">Infrastructure review</h4>
       {checks.length===0?<p className="text-xs text-ink-dim">No issues in recorded checks. This is not a complete base audit.</p>:checks.map(c=><div key={c.id} className={"text-xs "+tones[c.level]}><strong>{labels[c.level]}:</strong> {c.message}</div>)}
     </div>
-    <details><summary className="cursor-pointer text-sm font-semibold">Resource inputs &amp; outputs</summary><p className="text-xs text-ink-dim my-2">Declare planned material flows; Guild Chest stock is shared, electricity is not. These tags do not measure stock or delivery.</p><div className="grid grid-cols-2 gap-2">{(["inputs","outputs"] as const).map(field=><div key={field}><h4 className="text-xs font-semibold capitalize">{field}</h4>{RESOURCES.map(r=><label key={r} className="flex items-center gap-2 py-1 text-xs"><input type="checkbox" checked={(data[field]??[]).includes(r)} onChange={e=>toggle(field,r,e.currentTarget.checked)}/>{r}</label>)}</div>)}</div></details>
+    <details><summary className="cursor-pointer text-sm font-semibold">Resource inputs &amp; outputs</summary><p className="text-xs text-ink-dim my-2">Declare planned material flows; Guild Chest stock is shared, electricity is not. These tags do not measure stock or delivery.</p><button type="button" className="mb-2 rounded border border-line px-2 py-1 text-xs text-ink-dim hover:text-amber" onClick={()=>{const suggested=suggestedLogistics(base.name);if(window.confirm("Replace resource tags with suggestions based on the current base name? Structure counts and electrical settings will stay unchanged."))onChange({...data,inputs:suggested.inputs,outputs:suggested.outputs});}}>Use suggested resource tags</button><div className="grid grid-cols-2 gap-2">{(["inputs","outputs"] as const).map(field=><div key={field}><h4 className="text-xs font-semibold capitalize">{field}</h4>{RESOURCES.map(r=><label key={r} className="flex items-center gap-2 py-1 text-xs"><input type="checkbox" checked={(data[field]??[]).includes(r)} onChange={e=>toggle(field,r,e.currentTarget.checked)}/>{r}</label>)}</div>)}</div></details>
   </details>;
 }
 export function EmpireLogisticsPanel({plan}:{plan:EmpirePlan}){

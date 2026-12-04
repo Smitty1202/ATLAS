@@ -48,6 +48,14 @@ test("resource links are derived after editing, removing and renaming bases",()=
  p.bases[breed].logistics!.outputs=["Cake"];
  expect(resourceNeeds(p).find(n=>n.baseIndex===breed&&n.resource==="Cake")?.local).toBe(true);
 });
+test("ten-base defaults follow the mining-to-oil and empire utility supply recommendations",()=>{
+ const p=createTemplate("10-wt");
+ const mine=p.bases.findIndex(b=>b.name.startsWith("Mining"));
+ const oil=p.bases.findIndex(b=>b.name.startsWith("Oil"));
+ const utility=p.bases.findIndex(b=>b.name.startsWith("Utility Ranch"));
+ expect(resourceNeeds(p).find(n=>n.baseIndex===oil&&n.resource==="Ore / minerals")?.suppliers).toEqual([mine]);
+ expect(resourceNeeds(p).find(n=>n.baseIndex===oil&&n.resource==="Utility Ranch materials")?.suppliers).toEqual([utility]);
+});
 test("optional infrastructure data is backward compatible and validated on import",()=>{
  const p=createTemplate("6-wt");
  delete p.bases[0].logistics;
