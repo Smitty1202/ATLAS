@@ -43,7 +43,7 @@ export default function ProcurementPanel({slots,owned,onQueue}:{slots:WorkforceS
           const a=acquisitionInfo(p.speciesId,pairs[p.speciesId],owned);
           const blocked=a.state==="no-pairs";
           return <tr key={p.key} className="border-t border-line align-top">
-            <td className="py-2 pr-2"><input aria-label={"Include "+p.speciesName+" "+p.presets.join("/")} type="checkbox" disabled={blocked} checked={!blocked&&!excluded.includes(p.key)} onChange={e=>setExcluded(prev=>e.currentTarget.checked?prev.filter(k=>k!==p.key):[...prev,p.key])}/></td>
+            <td className="py-2 pr-2"><input aria-label={"Include "+p.speciesName+" "+p.presets.join("/")} type="checkbox" disabled={blocked} checked={!blocked&&!excluded.includes(p.key)} onChange={e=>{const checked=e.currentTarget.checked;setExcluded(prev=>checked?prev.filter(k=>k!==p.key):[...prev,p.key]);}}/></td>
             <td className="py-2 pr-2"><strong>{p.speciesName}</strong> <span className="text-amber">{p.presets.join(" / ")}</span><div className="text-ink-dim">{p.required.join(" · ")}</div><div className="text-ink-faint">{p.bases.join(" · ")}</div></td>
             <td className="py-2 pr-2"><strong className="text-amber">{p.quantity}</strong><div className="text-ink-faint">{p.missing} missing · {p.improve} incomplete</div></td>
             <td className="py-2"><div className={a.state==="cross"||a.state==="self-ready"?"text-ink-dim":"text-amber"}>{stateLabel[a.state]}</div><div className="text-ink-faint">{a.copies} owned · {a.male} M / {a.female} F (planner scope)</div></td>
