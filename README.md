@@ -14,7 +14,7 @@ opened **read-only**; ATLAS never writes Palworld save files.
 |---|---|
 | Product | Smitty's ATLAS |
 | Expansion | Advanced Tracking, Location, Analysis & Statistics |
-| Current version | 0.7.0 |
+| Current version | 0.7.1 |
 | Repository | <https://github.com/Smitty1202/ATLAS> |
 | Imported baseline | Pal Lab v1.10.1 (`e21ec37f643e2ca913cbf2de4f5898bc5fef70d5`) |
 
