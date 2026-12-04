@@ -14,7 +14,7 @@ opened **read-only**; ATLAS never writes Palworld save files.
 |---|---|
 | Product | Smitty's ATLAS |
 | Expansion | Advanced Tracking, Location, Analysis & Statistics |
-| Current version | 0.6.1 |
+| Current version | 0.7.0 |
 | Repository | <https://github.com/Smitty1202/ATLAS> |
 | Imported baseline | Pal Lab v1.10.1 (`e21ec37f643e2ca913cbf2de4f5898bc5fef70d5`) |
 
@@ -38,6 +38,21 @@ same UI as a browser app. The web deployment target for ATLAS is
 | ![World map](docs/screenshots/map.png) | ![Pal-dex](docs/screenshots/dex.png) |
 
 ## Features
+
+**Base Planner**
+- Four customizable empire templates from the Base Building & Breeding Bible
+  v1.0.3 Rev1, plus custom plans. Edit worker targets, capacity, reserve pools,
+  construction checklists and resource dependencies; persist locally or transfer
+  as JSON between installations.
+- Save-aware workforce matching assigns each owned Pal at most once across the
+  planned active roster. Protect breeding stock, review missing traits, and
+  filter by base. Proposed assignments never change the save.
+- Group workforce deficits into procurement projects and prepare Solver queues
+  with requested quantities. Recipe estimates do not include mass-production costs.
+- Manual logistics diagnostics for Ranches, Breeding Farms, local power, welfare,
+  and efficiency structures. No automatic building or inventory detection.
+- Eight optional Bible passive presets; named custom presets remain reusable in
+  Solver. See the [Base Planner release checklist](docs/BASE-PLANNER-RELEASE-CHECKLIST.md).
 
 **Breeding solver**
 - Optimal breeding paths from the pals you own, factoring passives, IVs, cakes,
