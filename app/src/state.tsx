@@ -41,7 +41,7 @@ import type {
   SkillFruitConfig,
   SurgeryOption,
 } from "./lib/types";
-import type { SolveSpec } from "./lib/use-solve";
+import type { QueueSeedSpec } from "./components/queue-panel";
 import { handoffView, type ToolHandoff } from "./lib/tool-handoff";
 import { hexGuid } from "./components/palbox/selectors";
 
@@ -373,11 +373,11 @@ export interface AppState {
   /** A pending batch of solve specs the Solver should load into its breeding
    * queue and solve once, on its next render — the one-shot hand-off behind the
    * Pal-dex "Breed missing" action. Null when nothing is pending. */
-  queueSeed: SolveSpec[] | null;
+  queueSeed: QueueSeedSpec[] | null;
   /** Jump to the Solver, replace its breeding queue with `specs`, and solve it.
    * `specs` should already be ordered (the queue chains earlier results into
    * later items, so callers order by ascending breeding steps). */
-  requestQueueSolve: (specs: SolveSpec[]) => void;
+  requestQueueSolve: (specs: QueueSeedSpec[]) => void;
   /** The Solver clears the pending queue seed once it has consumed it. */
   clearQueueSeed: () => void;
   /** A plan code parsed from a shared `#plan=` URL fragment on first boot, or
@@ -445,7 +445,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [dexInstance, setDexInstance] = useState<string | null>(null);
   const [mapSpawnTarget, setMapSpawnTarget] = useState<string | null>(null);
   const [mapFocusTarget, setMapFocusTarget] = useState<MapFocusTarget | null>(null);
-  const [queueSeed, setQueueSeed] = useState<SolveSpec[] | null>(null);
+  const [queueSeed, setQueueSeed] = useState<QueueSeedSpec[] | null>(null);
   // Shared plan link (`#plan=<code>`): read the fragment ONCE at mount (lazy
   // initializer, so it's captured before any later in-app hash change), then let
   // the Solver consume it. Null under Tauri (no address bar) and for a plain
@@ -840,7 +840,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   }, []);
   const clearMapFocusTarget = useCallback(() => setMapFocusTarget(null), []);
 
-  const requestQueueSolve = useCallback((specs: SolveSpec[]) => {
+  const requestQueueSolve = useCallback((specs: QueueSeedSpec[]) => {
     setQueueSeed(specs);
     setView("solver");
   }, []);

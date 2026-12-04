@@ -7,7 +7,7 @@
 // the REQUEST only, so "Solve queue" always re-solves honestly against the live
 // save rather than replaying a frozen result.
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { SolveSpec } from "../lib/use-solve";
 import { PalIcon } from "./primitives";
 
@@ -17,9 +17,12 @@ const STORAGE_KEY = "atlas.solverQueue";
 /** One queued target: a stable id (React key + reorder handle) plus the frozen
  *  solve spec it will be solved with. Setup/cake are deliberately absent — they
  *  ride the live BREEDING SETUP store at solve time. */
+export type QueueSeedSpec = SolveSpec & { plannedQuantity?: number };
 export interface QueueEntry {
   id: string;
   spec: SolveSpec;
+  /** Procurement target count; not part of a solver request. */
+  plannedQuantity?: number;
 }
 
 /** Read the persisted queue (empty on absent/corrupt storage). */
@@ -91,6 +94,7 @@ export function QueuePanel({
   solving,
 }: QueuePanelProps) {
   const [open, setOpen] = useState(entries.length > 0);
+  useEffect(() => { if (entries.length > 0) setOpen(true); }, [entries.length]);
 
   return (
     <div className="flex flex-col gap-2 border-t border-line-soft pt-4">
@@ -160,7 +164,7 @@ export function QueuePanel({
                       />
                       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                         <span className="truncate text-[12px] font-medium text-ink">
-                          {e.spec.target_species}
+                          {e.spec.target_species}{e.plannedQuantity !== undefined ? " × " + e.plannedQuantity : ""}
                         </span>
                         <div className="flex flex-wrap items-center gap-1 font-mono text-[10px] text-ink-faint">
                           {passives > 0 && (

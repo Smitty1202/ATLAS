@@ -8,6 +8,7 @@ import { analyzeWorkforce, instanceKey, readReservations, writeReservations } fr
 import { scopedIntelPals } from "../pal-intelligence/selectors";
 import { buildSolverHandoff } from "../../lib/tool-handoff";
 import { PalIcon } from "../../components/primitives";
+import ProcurementPanel from "./procurement-panel";
 
 const btn="rounded-md border border-line px-2 py-1 text-xs text-ink-dim hover:border-amber/60 hover:text-amber disabled:opacity-40";
 const field="rounded-md border border-line bg-abyss px-2 py-1 text-sm text-ink";
@@ -17,7 +18,7 @@ const textError=(e:unknown)=>e instanceof Error?e.message:String(e);
 function initReservations(){try{return {ids:readReservations(),error:""};}catch(e){return {ids:[],error:textError(e)};}}
 
 export default function WorkforcePanel({plan,presetRevision}:{plan:EmpirePlan;presetRevision:string}){
-  const {saveSummary,playerScope,requestToolHandoff}=useAppState();
+  const {saveSummary,playerScope,requestToolHandoff,requestQueueSolve}=useAppState();
   const [catalog,setCatalog]=useState<{species:NamedEntry[];passives:PassiveEntry[]}|null>(null);
   const [custom,setCustom]=useState<PassivePreset[]>([]);
   const [boot]=useState(initReservations);
@@ -65,6 +66,7 @@ export default function WorkforcePanel({plan,presetRevision}:{plan:EmpirePlan;pr
         <td className="py-2"><div className="flex flex-wrap gap-1">{s.pal&&<button className={btn} onClick={()=>reserve(instanceKey(s.pal!))}>Protect</button>}
           {(s.status==="missing"||s.status==="improve")&&s.speciesId&&s.required&&<button className={btn} onClick={()=>{const handoff=buildSolverHandoff({speciesId:s.speciesId!,speciesName:s.target.species},{source:"base-planner",requiredPassives:s.required!,reason:"Worker target: "+s.base+" · "+s.target.role+" · "+s.target.preset});if(handoff)requestToolHandoff(handoff);}}>Open Solver</button>}</div></td>
       </tr>)}</tbody></table></div>
+      <ProcurementPanel slots={result.slots} owned={owned} onQueue={requestQueueSolve}/>
       <details><summary className="cursor-pointer text-sm font-semibold">Protect breeding stock / other Pals</summary><p className="text-xs text-ink-dim my-2">Protection is local to this installation and follows the Pal instance ID. It only excludes workers from this planner, not from Solver or the game.</p>
         <input className={field} placeholder="Search species or nickname" value={search} onChange={e=>setSearch(e.currentTarget.value)}/>
         <div className="max-h-72 overflow-auto mt-2">{pool.map((p,i)=><label key={instanceKey(p)+i} className="flex items-center gap-2 border-t border-line py-1.5 text-xs"><input type="checkbox" checked={protectedIds.has(instanceKey(p))} onChange={()=>reserve(instanceKey(p))}/><PalIcon id={p.character_id} name={names.get(p.character_id)??p.character_id} size={24}/><div>{p.nickname||names.get(p.character_id)||p.character_id} · Lv {p.level} · Rank {p.rank} · {p.container_kind} · {instanceKey(p).slice(-6)}<div className="text-ink-faint">{p.passives.map(id=>passiveNames.get(id)??id).join(" · ")}</div></div></label>)}</div>
