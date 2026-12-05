@@ -48,8 +48,14 @@ release notes.
 
 ## Release behavior
 
-The release workflow runs only from a `vX.Y.Z` tag and refuses to build if the
-tag does not match `app/src-tauri/tauri.conf.json`.
+The release workflow accepts an existing `vX.Y.Z` tag or a manual dispatch
+from `main` with the exact stable version in `app/src-tauri/tauri.conf.json`.
+For the latter, open **Actions → Release → Run workflow**, choose `main`, and
+enter the version (for example `0.8.0`). The workflow validates the version,
+refuses an existing tag on the main-dispatch path, and creates the tag at the
+exact checked-out commit only after packaging succeeds. An existing tag may
+still be used for a draft rebuild. Published releases are not rebuilt.
+The tag-based PowerShell workflow remains supported. No path auto-publishes.
 
 The workflow creates a temporary Tauri config on the Actions runner that:
 

@@ -5,6 +5,15 @@ on:
     tags:
       - "v*"
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Exact release version on main (example: 0.8.0). Leave blank only when running an existing version tag.'
+        required: false
+        type: string
+
+concurrency:
+  group: atlas-release
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -41,7 +50,11 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Validate release and configure signed updater
+        id: release
         shell: pwsh
+        env:
+          REQUESTED_VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = "Stop"
 
@@ -52,15 +65,33 @@ jobs:
             throw "Missing GitHub Actions secret TAURI_UPDATER_PUBKEY. See docs/UPDATER.md."
           }
 
-          $tag = "${{ github.ref_name }}"
+          $configuredVersion = (Get-Content "app/src-tauri/tauri.conf.json" -Raw | ConvertFrom-Json).version
+          if ($env:GITHUB_REF_TYPE -eq "tag") {
+            $tag = $env:GITHUB_REF_NAME
+          } elseif ($env:GITHUB_EVENT_NAME -eq "workflow_dispatch" -and $env:GITHUB_REF -eq "refs/heads/main") {
+            if ($env:REQUESTED_VERSION -notmatch '^\d+\.\d+\.\d+$' -or $env:REQUESTED_VERSION -ne $configuredVersion) {
+              throw "Enter the exact stable version from tauri.conf.json ($configuredVersion)."
+            }
+            $tag = "v$configuredVersion"
+            $existing = git ls-remote --tags origin "refs/tags/$tag"
+            if ($LASTEXITCODE -ne 0) { throw "Could not check existing release tag." }
+            if ($existing) { throw "Tag $tag already exists. Run from that exact tag instead; never retag." }
+          } else {
+            throw "Release builds require a version tag or a manual dispatch from main."
+          }
           if ($tag -notmatch '^v\d+\.\d+\.\d+([-.+][0-9A-Za-z.-]+)?$') {
-            throw "Release workflow must run from a vX.Y.Z tag; got '$tag'."
+            throw "Invalid version tag '$tag'."
           }
           $version = $tag -replace '^v', ''
-          $configuredVersion = (Get-Content "app/src-tauri/tauri.conf.json" -Raw | ConvertFrom-Json).version
           if ($configuredVersion -ne $version) {
             throw "Tag version $version does not match tauri.conf.json version $configuredVersion."
           }
+          # Do not overwrite an already published release.
+          $releases = gh api "repos/$env:GITHUB_REPOSITORY/releases" --paginate --jq '.[] | [.tag_name, .draft] | @tsv'
+          if ($LASTEXITCODE -ne 0) { throw "Could not verify release publication state." }
+          if ($releases -contains "$tag`tfalse") { throw "Release $tag is already published. Use a new version." }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "version=$version" >> $env:GITHUB_OUTPUT
 
           # This file exists only on the Actions runner. Tauri merges it over the
           # normal config, embedding the public verification key + release feed
@@ -95,7 +126,7 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
 
-          $version = "${{ github.ref_name }}" -replace '^v', ''
+          $version = "${{ steps.release.outputs.version }}"
           Write-Host "Version: $version"
 
           $targetDir = "app/src-tauri/target/release"
@@ -150,7 +181,7 @@ jobs:
             $releaseNotes = "Smitty's ATLAS $version"
           }
 
-          $downloadUrl = "https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/$setupName"
+          $downloadUrl = "https://github.com/${{ github.repository }}/releases/download/${{ steps.release.outputs.tag }}/$setupName"
           $platform = [ordered]@{
             signature = $signature
             url = $downloadUrl
@@ -178,9 +209,25 @@ jobs:
           "portable=$zipName"            >> $env:GITHUB_OUTPUT
           "manifest=$latestPath"         >> $env:GITHUB_OUTPUT
 
+      # Tag the exact checked-out commit only after packaging succeeded. The
+      # repository GITHUB_TOKEN push does not trigger a second workflow run.
+      - name: Create release tag from manual main build
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          git tag $env:RELEASE_TAG $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { throw "Could not create release tag." }
+          git push origin "refs/tags/$env:RELEASE_TAG"
+          if ($LASTEXITCODE -ne 0) { throw "Could not push release tag. No draft was created." }
+
       - name: Draft release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.release.outputs.tag }}
+          target_commitish: ${{ github.sha }}
           draft: true
           generate_release_notes: true
           files: |

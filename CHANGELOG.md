@@ -3,6 +3,28 @@
 Notable changes per release, newest first. Dates are ship dates unless a
 version is marked Unreleased.
 
+## [0.8.0] - 2026-12-04
+
+### Added — Passive Library
+- Dedicated library of Pal-facing passive traits, including Rainbow and World Tree tiers. Search, filter, sort and track acquisition coverage and single-carrier traits against the active save.
+- Inspect exact carrier instances, level, gender, condensation rank, location and other passives; open them in Pal-dex.
+- Persistent desktop discovery history records successful save loads and refreshes per save source and player scope, even when the Library is closed. Previously acquired traits remain recorded after the last carrier disappears.
+- Live coverage of named custom and Bible passive presets, plus a persistent trait wishlist and one-click addition of verified missing preset traits.
+- Tier-specific acquisition guidance, explicit offspring selection, and optional exact carrier pinning in Solver. Named-player Solver scope still excludes guild-only stock without direct ownership.
+- Automatically preserve sole carriers of catalog traits in condensation recommendations, including negative traits. Shared manual breeding stock protection works across Passive Library, Base Planner and Condensation Intelligence. Optional single-carrier workforce reservation.
+- Add fixture-backed regression tests and a [Windows smoke checklist](docs/PASSIVE-LIBRARY-SMOKE-TEST.md).
+
+### Fixed
+- Bring trait details into view on narrower windows; repeated selection retains the configured offspring and pin.
+- Pause new Solver requests and queue additions when active pins become unavailable until explicitly resolved. Existing queued requests retain their constraints.
+- Evaluate condensation recommendations across all scoped copies of the species rather than only the current inventory filter.
+
+### Release workflow
+- Allow an explicitly requested version on main to build a signed draft and create its tag, in addition to existing tag-triggered builds. Keep the updater release unpublished until manual verification.
+
+### Scope
+- Discovery history begins with this version and is local to each desktop installation and source path/connection. Browser history is disabled; wishlist and reservations are local. No historical reconstruction, automatic PC synchronization, exact acquisition source/odds tables, in-game locks or save writes. Actual Windows smoke testing is required before publication.
+
 ## [0.7.1] - 2026-12-04
 
 ### Fixed
