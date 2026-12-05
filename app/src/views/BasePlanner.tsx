@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import { confirmAction } from "../lib/confirm-action";
 import WorkforcePanel from "./base-planner/workforce-panel";
+import { BaseLogisticsPanel, EmpireLogisticsPanel } from "./base-planner/logistics-panel";
 import { invoke } from "../lib/tauri";
 import type { NamedEntry, PassiveEntry } from "../lib/types";
 import { BIBLE_PRESETS, BIBLE_SOURCE, TEMPLATE_OPTIONS, createTemplate, emptyBase, type EmpirePlan, type TemplateId, type WorkerTarget } from "../lib/base-templates";
@@ -66,22 +68,20 @@ export default function BasePlanner(){
     save({...plan,bases:plan.bases.map((b,i)=>i===index?{...b,...patch}:b)});
   }
   function loadTemplate(){
-    if((plan.bases.length||plan.reserves.length)&&!window.confirm("Replace the current plan? Export it first to keep a copy."))return;
-    save(createTemplate(template));setIndex(0);
+    void confirmAction(plan.bases.length||plan.reserves.length ? "Replace the current plan? Export it first to keep a copy." : null,()=>{save(createTemplate(template));setIndex(0);},setError);
   }
   function installPresets(){
     try{
       if(!passives)throw Error("Passive catalog is not ready.");
-      for(const p of BIBLE_PRESETS)validatePresetTraits(p,passives);
-      const next=mergePresets(readPresets(),BIBLE_PRESETS);
+      const incoming=BIBLE_PRESETS.map(p=>validatePresetTraits(p,passives));
+      const next=mergePresets(readPresets(),incoming);
       writePresets(next);setCustomPresets(next.map(p=>p.name));setError("");setNotice("Bible preset pack installed in the Breeding Planner. Existing presets preserved.");
     }catch(e){setError(message(e));}
   }
   function importPlan(){
     try{
       const next=decodePlan(transfer);
-      if((plan.bases.length||plan.reserves.length)&&!window.confirm("Replace current plan with imported plan?"))return;
-      save(next);setIndex(0);
+      void confirmAction(plan.bases.length||plan.reserves.length ? "Replace current plan with imported plan?" : null,()=>{save(next);setIndex(0);},setError);
     }catch(e){setError(message(e));}
   }
   return <div className="h-full overflow-y-auto p-5 text-ink">
@@ -97,7 +97,7 @@ export default function BasePlanner(){
           <label className="text-sm text-ink-dim">Empire name <input className={input} value={plan.name} onChange={e=>save({...plan,name:e.currentTarget.value})}/></label>
           <select className={input} aria-label="Bible template" value={template} onChange={e=>setTemplate(e.currentTarget.value as TemplateId)}>{TEMPLATE_OPTIONS.map(t=><option key={t.id} value={t.id}>{t.label}</option>)}</select>
           <button className={button} onClick={loadTemplate}>Load template</button>
-          <button className={button} onClick={()=>{if(window.confirm("Start a blank empire? Export the current one first if needed.")){save(blankPlan());setIndex(0);}}}>New custom plan</button>
+          <button className={button} onClick={()=>{void confirmAction("Start a blank empire? Export the current one first if needed.",()=>{save(blankPlan());setIndex(0);},setError);}}>New custom plan</button>
         </div>
         <p className="text-xs text-ink-faint">{plan.source}. Recommendations are editable; capacity changes do not automatically rebalance staffing.</p>
         <div className="grid grid-cols-4 gap-2">{[["Bases",plan.bases.length],["Planned active",total.active],["Capacity",total.capacity],["Flexible active",total.flexible]].map(([label,value])=><div key={label} className="rounded-md border border-line bg-abyss p-3"><div className="text-xs text-ink-faint">{label}</div><div className="text-2xl font-bold text-amber">{value}</div></div>)}</div>
@@ -114,17 +114,19 @@ export default function BasePlanner(){
           {selected?<><div className="flex flex-wrap items-center gap-2">
             <input aria-label="Base name" className={input+" flex-1"} value={selected.name} onChange={e=>updateBase({name:e.currentTarget.value})}/>
             <label className="text-xs">Slots <input className={input+" w-20"} type="number" min={1} max={50} value={selected.capacity} onChange={e=>updateBase({capacity:Math.max(1,Math.min(50,Math.trunc(Number(e.currentTarget.value)||1)))})}/></label>
-            <button className={button} onClick={()=>{if(window.confirm("Remove this base and its target workers?")){save({...plan,bases:plan.bases.filter((_,i)=>i!==index)});setIndex(Math.max(0,index-1));}}}>Remove base</button>
+            <button className={button} onClick={()=>{void confirmAction("Remove this base and its target workers?",()=>{save({...plan,bases:plan.bases.filter((_,i)=>i!==index)});setIndex(Math.max(0,index-1));},setError);}}>Remove base</button>
           </div>
           {sumWorkers(selected.workers)>selected.capacity&&<p role="alert" className="text-sm text-bad">Over capacity: remove workers or increase planned slots.</p>}
           <div className="text-xs uppercase tracking-wider text-ink-faint">Species / quantity / role / preset</div>
           <WorkerRows rows={selected.workers} onChange={workers=>updateBase({workers})} catalog={catalog} presetNames={presetNames}/>
           <label className="block text-xs text-ink-dim">Structures and operating notes<textarea className={input+" mt-1 block w-full"} rows={3} value={selected.notes} onChange={e=>updateBase({notes:e.currentTarget.value})}/></label>
+          <BaseLogisticsPanel key={index} base={selected} onChange={logistics=>updateBase({logistics})}/>
           <h3 className="font-semibold">Commissioning checklist (manual)</h3>
           <div className="grid grid-cols-2 gap-2">{selected.checklist.map((c,i)=><label key={i} className="flex gap-2 text-xs text-ink-dim"><input type="checkbox" checked={c.done} onChange={e=>updateBase({checklist:selected.checklist.map((x,j)=>j===i?{...x,done:e.currentTarget.checked}:x)})}/>{c.label}</label>)}</div>
           </>:<p className="text-sm text-ink-dim">Load a Bible template or add your first base.</p>}
         </section>
       </div>
+      <EmpireLogisticsPanel plan={plan}/>
       <WorkforcePanel plan={plan} presetRevision={customPresets.join("\n")} />
       <section className={panel+" space-y-2"}><h2 className="font-display font-semibold">Rotation / reserve pool</h2><p className="text-xs text-ink-dim">Named reserve/pool bodies: {total.reserves}. Flexible active slots may draw from these bodies; do not add both counts blindly.</p><WorkerRows rows={plan.reserves} onChange={reserves=>save({...plan,reserves})} catalog={catalog} presetNames={presetNames}/></section>
       <section className={panel+" space-y-2"}><h2 className="font-display font-semibold">Procurement targets</h2><p className="text-xs text-ink-dim">Totals by species, not save ownership or finished-passive counts. Flexible slots are separate. No condensation fodder included.</p>

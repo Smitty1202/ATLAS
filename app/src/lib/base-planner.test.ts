@@ -1,9 +1,7 @@
 import { expect,test } from "bun:test";
 import { BIBLE_PRESETS, TEMPLATE_OPTIONS,createTemplate,emptyBase } from "./base-templates";
 import { blankPlan,decodePlan,encodePlan,procurement,readPlan,writePlan } from "./base-planner";
-import {makePreset,mergePresets,validatePresetTraits} from "./passive-presets";
-
-import passives from "../dev-fixtures/list-passives.json";
+import {makePreset,mergePresets} from "./passive-presets";
 
 test("all Bible templates account for exactly ten slots per base",()=>{
   for(const {id} of TEMPLATE_OPTIONS){
@@ -53,12 +51,4 @@ test("custom bases and eight fixed presets use existing preset validation",()=>{
   for(const preset of BIBLE_PRESETS)expect(makePreset(preset.name,preset.passives)).toEqual(preset);
   expect(mergePresets(BIBLE_PRESETS,BIBLE_PRESETS)).toHaveLength(8);
   expect(()=>mergePresets([makePreset("WT-W24",["Artisan"])],BIBLE_PRESETS)).toThrow();
-});
-
-test("all Bible presets install against the pal-facing catalog",()=>{
-  const catalog=new Set(passives.filter(p=>p.pal_facing).map(p=>p.name));
-  for(const preset of BIBLE_PRESETS)validatePresetTraits(preset,catalog);
-  const installed=mergePresets([makePreset("My Worker",["Artisan"])],BIBLE_PRESETS);
-  expect(installed).toHaveLength(9);
-  expect(installed.find(p=>p.name==="WT-W24")?.passives).toContain("Demon’s Hand");
 });

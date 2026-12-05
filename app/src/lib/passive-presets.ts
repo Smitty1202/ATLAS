@@ -8,6 +8,15 @@ export interface PassivePreset {
 
 type PresetStorage = Pick<Storage, "getItem" | "setItem">;
 const key = (name: string) => name.trim().toLowerCase();
+// The game catalog can use typographic apostrophes while guides and user JSON
+// use ASCII. Only reconcile that punctuation, never fuzzy-match other names.
+const traitKey = (name: string) => name.replace(/[\u2018\u2019]/g, "\'");
+
+export function resolvePassiveName(name: string, available: ReadonlySet<string>): string | undefined {
+  if (available.has(name)) return name;
+  const matches = [...available].filter(value => traitKey(value) === traitKey(name));
+  return matches.length === 1 ? matches[0] : undefined;
+}
 
 export function makePreset(name: string, passives: readonly string[]): PassivePreset {
   const clean = name.trim();
@@ -15,22 +24,25 @@ export function makePreset(name: string, passives: readonly string[]): PassivePr
   if (
     passives.length < 1 || passives.length > 4 ||
     passives.some((p) => typeof p !== "string" || !p.trim() || p !== p.trim()) ||
-    new Set(passives).size !== passives.length
+    new Set(passives.map(traitKey)).size !== passives.length
   ) {
     throw new Error("A preset must contain 1–4 distinct passive traits.");
   }
   return { name: clean, passives: [...passives] };
 }
 
-/** Check against the same pal-facing catalog used by PassivePicker. */
-export function validatePresetTraits(preset: PassivePreset, available: ReadonlySet<string>): void {
-  const missing = preset.passives.filter((p) => !available.has(p));
-  if (missing.length) throw new Error("Unavailable passive traits: " + missing.join(", "));
+/** Resolve to the actual catalog spelling before applying or saving. */
+export function validatePresetTraits(preset: PassivePreset, available: ReadonlySet<string>): PassivePreset {
+  const resolved = preset.passives.map(p => resolvePassiveName(p, available));
+  const missing = preset.passives.filter((_, i) => resolved[i] === undefined);
+  if (missing.length) throw new Error("Unavailable or ambiguous passive traits: " + missing.join(", "));
+  return makePreset(preset.name, resolved as string[]);
 }
 
 export function sameTraits(a: readonly string[], b: readonly string[]): boolean {
-  return a.length === b.length && new Set(a).size === a.length &&
-    new Set(b).size === b.length && a.every((p) => b.includes(p));
+  const left = a.map(traitKey), right = b.map(traitKey);
+  return left.length === right.length && new Set(left).size === left.length &&
+    new Set(right).size === right.length && left.every(p => right.includes(p));
 }
 
 /** Save as new, or explicitly replace the named preset. Never silently overwrite. */

@@ -3,6 +3,34 @@
 Notable changes per release, newest first. Dates are ship dates unless a
 version is marked Unreleased.
 
+## [0.7.1] - 2026-12-04
+
+### Fixed
+- Use the supported asynchronous native dialog API for all Base Planner confirmation actions on Windows. Wait for explicit acceptance before replacing a template or Solver queue, importing or clearing a plan, removing a base, or replacing suggested resource tags.
+- Cancelled or rejected confirmations preserve existing data; failures are reported inline rather than escaping as unhandled promise rejections.
+- Log unexpected background rejection details locally for troubleshooting.
+- Add regression tests for pending, accepted, cancelled, rejected and no-confirmation actions.
+
+The v0.7.0 draft was withheld after desktop smoke testing identified the dialog issue. Re-test the corrected Windows installer before publishing v0.7.1.
+
+## [0.7.0] - 2026-12-04 (unpublished draft)
+
+### Added — Base Planner
+- New Base Planner workspace with four editable six-base and ten-base empire templates, with and without World Tree acquisitions, based on the Base Building & Breeding Bible v1.0.3 Rev1 (September 5, 2026 research cutoff).
+- Customize base names, worker capacities, species, roles, quantities, and passive presets. Track construction checklists, reserves and flexible slots; save the plan locally and transfer it via versioned JSON.
+- Workforce Intelligence matches scoped owned Pal instances against planned worker targets, prioritizes maximum trait-ready coverage, avoids duplicate allocation, and identifies incomplete or missing workers. Protect individual breeding stock and optionally include party Pals.
+- Filter workforce by base and review trait-ready candidates' condensation ranks separately. No in-game assignments or save writes.
+- Procurement Manager groups deficits by species and exact required passive set, checks listed breeding pairs and parent availability, and prepares reviewable Solver queues carrying desired worker quantities. Solver time and egg estimates remain representative-recipe estimates, not batch totals.
+- Optional eight-preset Bible pack interoperates with named presets in the Breeding Planner. Contextual BR/SUP targets remain configurable.
+- Logistics Intelligence tracks manually recorded structures, Ranch and Breeding Farm capacity, local power, welfare recommendations, efficiency structures, and editable resource dependencies across the empire.
+- Added integrated catalog and template regression tests and a [desktop smoke-test checklist](docs/BASE-PLANNER-RELEASE-CHECKLIST.md).
+
+### Fixed
+- Resolve straight and curly apostrophes in passive names (including Demon's Hand) to the current catalog spelling before applying presets or forwarding targets to Solver. Preserve existing custom presets and reject duplicate equivalent traits.
+
+### Scope
+- One locally saved empire; reserve-pool allocation, complete finishing-upgrade detection, batch breeding estimates, live building/inventory inspection and physical base layout design are not included.
+
 ## [0.6.1] - 2026-12-04
 
 ### Added

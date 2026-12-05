@@ -767,8 +767,12 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const onError = () =>
       showToast("Something went wrong \u2014 the app kept running.");
-    const onRejection = () =>
+    const onRejection = (event: PromiseRejectionEvent) => {
+      // Preserve the actual local failure for developer troubleshooting. Do not
+      // put potentially private backend payloads in the transient toast.
+      console.error("ATLAS background task failed:", event.reason);
       showToast("A background task failed \u2014 the app kept running.");
+    };
     window.addEventListener("error", onError);
     window.addEventListener("unhandledrejection", onRejection);
     return () => {
