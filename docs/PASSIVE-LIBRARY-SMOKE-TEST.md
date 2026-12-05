@@ -17,3 +17,8 @@ History begins at successful loads on this version. It is local per desktop inst
 - Verify a sole carrier of any catalog trait, including negative ones, is protected in condensation even when location filters hide other peers. Acquiring a second distinct carrier removes the automatic sole-carrier reason but not a manual reservation.
 - Toggle optional single-carrier workforce reservation; it must exclude sole carriers only while enabled, leaving manual reservations unchanged.
 - Confirm Solver still sees manually protected stock. Protection is advisory and does not lock in-game Pals. Multiple individually safe or likely candidates may still create losses when removed together; review batch actions in-game.
+
+## Acquisition intelligence
+- Add a trait to the wishlist, then add the currently missing traits of a preset. Confirm deduplication, filter, acquired/missing counts, and persistence after restart. Acquired entries stay until manually removed.
+- With a selected player scope, confirm guild-only workers are shown in the collection but cannot be pinned; direct-owned carriers can be pinned. Choose a different offspring species, pin a carrier, and open Solver. Verify the exact instance appears in PinPicker, and no solve runs automatically. Clear the pin and repeat.
+- Check that loss of the selected carrier before handoff requires explicit clearing or another choice. Acquisition hints distinguish special tiers but are not exact source or probability tables.

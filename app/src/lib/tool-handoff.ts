@@ -16,6 +16,7 @@ export interface SolverHandoff {
   source: "pal-intelligence" | "base-planner" | "passive-library";
   subject: HandoffSubject;
   requiredPassives: string[];
+  pinnedCarrierId?: string;
   reason: string;
 }
 
@@ -51,7 +52,7 @@ function cleanReason(reason: string | undefined, fallback: string): string {
 
 export function buildSolverHandoff(
   subject: HandoffSubject | null,
-  options: { requiredPassives?: string[]; reason?: string; source?: SolverHandoff["source"] } = {},
+  options: { requiredPassives?: string[]; reason?: string; source?: SolverHandoff["source"]; pinnedCarrierId?: string } = {},
 ): SolverHandoff | null {
   const clean = cleanSubject(subject);
   if (!clean) return null;
@@ -67,6 +68,7 @@ export function buildSolverHandoff(
     source: options.source ?? "pal-intelligence",
     subject: clean,
     requiredPassives,
+    ...(options.pinnedCarrierId && /^[0-9a-f]{32}$/.test(options.pinnedCarrierId) ? {pinnedCarrierId:options.pinnedCarrierId} : {}),
     reason: cleanReason(
       options.reason,
       "Selected species from Pal Intelligence.",

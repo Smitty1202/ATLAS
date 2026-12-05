@@ -24,6 +24,7 @@ import { PassivePicker } from "../components/passive-picker";
 import { PassivePresets } from "../components/passive-presets";
 import { MovePicker } from "../components/move-picker";
 import { PinPicker, MAX_PINS } from "../components/pin-picker";
+import { resolveCarrierPin } from "../lib/passive-acquisition";
 import {
   QueuePanel,
   readQueue,
@@ -801,6 +802,7 @@ export default function Solver() {
   const [queue, setQueue] = useState<QueueEntry[]>(readQueue);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [handoffNote, setHandoffNote] = useState<SolverHandoff | null>(null);
+  const [handoffPinError,setHandoffPinError]=useState("");
 
   const {
     speciesList,
@@ -890,12 +892,15 @@ export default function Solver() {
     setSpecies(toolHandoff.subject.speciesName);
     setPassives(toolHandoff.requiredPassives);
     setMoves([]);
-    setPins([]);
+    const requested=toolHandoff.pinnedCarrierId;
+    const pin=requested?resolveCarrierPin(requested,saveSummary?.pals??[],playerScope):null;
+    setPins(pin?[pin]:[]);
+    setHandoffPinError(requested&&!pin?"Requested carrier is no longer available in this Solver scope. No parent pin was applied; review before solving.":"");
     reset();
     setSolveSession(null);
     setHandoffNote(toolHandoff);
     clearToolHandoff();
-  }, [toolHandoff, clearToolHandoff, reset, setSolveSession]);
+  }, [toolHandoff, clearToolHandoff, reset, setSolveSession,saveSummary,playerScope]);
 
   // Consume a one-shot queue seed (Pal-dex "Breed missing"): replace the
   // breeding queue with the seeded specs and solve it immediately. The specs
@@ -1204,6 +1209,8 @@ export default function Solver() {
             <p className="mt-1 text-[11px] leading-relaxed text-ink-dim">
               {handoffNote.reason}
             </p>
+            {handoffPinError&&<p role="alert" className="text-xs text-amber mt-1">{handoffPinError}</p>}
+            {handoffNote.pinnedCarrierId&&!handoffPinError&&<p className="text-xs text-ink-faint mt-1">Parent pin requested: {handoffNote.pinnedCarrierId.slice(-6)}. Review the active pins below.</p>}
             {handoffNote.subject.instanceLabel && (
               <div className="mt-1 font-mono text-[10px] text-ink-faint">
                 Context: {handoffNote.subject.instanceLabel}
