@@ -1199,7 +1199,7 @@ export default function Solver() {
         {handoffNote && (
           <div className="rounded-md border border-amber/30 bg-amber/5 px-3 py-2.5">
             <div className="font-mono text-[9px] uppercase tracking-[0.18em] text-amber">
-              {handoffNote.source === "base-planner" ? "From Base Planner" : "From Pal Intelligence"}
+              {handoffNote.source === "base-planner" ? "From Base Planner" : handoffNote.source === "passive-library" ? "From Passive Library" : "From Pal Intelligence"}
             </div>
             <p className="mt-1 text-[11px] leading-relaxed text-ink-dim">
               {handoffNote.reason}
