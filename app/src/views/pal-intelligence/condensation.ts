@@ -157,8 +157,10 @@ function buildKeeperCore(
   passiveRows: ReadonlyMap<string, PassiveEntry>,
   roles: SpeciesRoleSummary,
   targets: CondensationTarget[],
+  externalProtection: ReadonlyMap<string, string[]>,
 ): Map<string, string[]> {
   const reasons = new Map<string, string[]>();
+  for(const pal of peers)for(const reason of externalProtection.get(stableId(pal))??[])addKeeperReason(reasons,pal,reason);
 
   for (const target of targets) {
     const roleLabel = target.roles.length === 2 ? "combat + worker" : target.roles[0];
@@ -389,6 +391,7 @@ function likelyReasons(
 export function buildCondensationSummary(
   peers: OwnedPal[],
   passiveRows: ReadonlyMap<string, PassiveEntry>,
+  externalProtection: ReadonlyMap<string,string[]> = new Map(),
 ): CondensationSummary {
   if (peers.length === 0) {
     return {
@@ -404,7 +407,7 @@ export function buildCondensationSummary(
 
   const roles = buildSpeciesRoleSummary(peers, passiveRows);
   const targets = targetRows(roles);
-  const keeperReasons = buildKeeperCore(peers, passiveRows, roles, targets);
+  const keeperReasons = buildKeeperCore(peers, passiveRows, roles, targets, externalProtection);
   const keepers = allKeepers(peers, keeperReasons);
   const safe: CondensationMaterial[] = [];
   const likely: CondensationMaterial[] = [];

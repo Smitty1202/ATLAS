@@ -19,6 +19,8 @@ import { SpeciesRoleSummary } from "./pal-intelligence/species-role-summary";
 import { CondensationSummaryPanel } from "./pal-intelligence/condensation-summary";
 import { RosterIntelligencePanel } from "./pal-intelligence/roster-intelligence-panel";
 import { hexGuid } from "../components/palbox/selectors";
+import { collectionProtections } from "../lib/trait-protection";
+import { readReservations } from "../lib/base-workforce";
 import { buildIvLabHandoff, buildSolverHandoff } from "../lib/tool-handoff";
 import {
   applyIntelInstanceFilters,
@@ -237,6 +239,7 @@ export default function PalIntelligence() {
   const [speciesNames, setSpeciesNames] = useState<Map<string, string>>(new Map());
   const [passiveNames, setPassiveNames] = useState<Map<string, string>>(new Map());
   const [passiveRows, setPassiveRows] = useState<Map<string, PassiveEntry>>(new Map());
+  const [reservations]=useState(()=>{try{return {ids:new Set(readReservations()),error:""};}catch(e){return {ids:new Set<string>(),error:"Breeding stock protection could not be read: "+String(e)};}});
   const [search, setSearch] = useState("");
   const [location, setLocation] = useState<IntelLocationFilter>("all");
   const [special, setSpecial] = useState<IntelSpecialFilter>("all");
@@ -263,6 +266,7 @@ export default function PalIntelligence() {
     [saveSummary, playerScope],
   );
 
+  const protection=useMemo(()=>collectionProtections(scoped,passiveRows,reservations.ids),[scoped,passiveRows,reservations]);
   const groups = useMemo(() => {
     const filteredInstances = applyIntelInstanceFilters(scoped, { location, special });
     const grouped = buildIntelGroups(filteredInstances, speciesNames);
@@ -290,6 +294,11 @@ export default function PalIntelligence() {
   }, [selectedSpecies]);
 
   const selected = groups.find((group) => group.species_id === selectedSpecies) ?? null;
+  const condensationPeers=useMemo(()=>{
+    const distinct=new Map<string,OwnedPal>();
+    for(const p of scoped)if(p.character_id===selectedSpecies&&!distinct.has(hexGuid(p.instance_id)))distinct.set(hexGuid(p.instance_id),p);
+    return [...distinct.values()];
+  },[scoped,selectedSpecies]);
 
   const playerNames = useMemo(() => {
     const map = new Map<string, string>();
@@ -593,8 +602,10 @@ export default function PalIntelligence() {
                 }
               />
               <CondensationSummaryPanel
-                peers={selected.instances}
+                peers={condensationPeers}
                 passiveRows={passiveRows}
+                protection={protection}
+                protectionError={reservations.error||(!passiveRows.size?"Waiting for the passive catalog.":"")}
                 onOpenPal={(pal) => requestDex(selected.species_id, hexGuid(pal.instance_id))}
               />
               <div className="flex items-center justify-between gap-3 border-b border-line bg-raised/30 px-5 py-2">

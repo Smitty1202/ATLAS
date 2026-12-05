@@ -93,13 +93,18 @@ export function CondensationSummaryPanel({
   peers,
   passiveRows,
   onOpenPal,
+  protection,
+  protectionError,
 }: {
   peers: OwnedPal[];
+  protection: ReadonlyMap<string,string[]>;
+  protectionError: string;
   passiveRows: ReadonlyMap<string, PassiveEntry>;
   onOpenPal: (pal: OwnedPal) => void;
 }) {
-  const summary = useMemo(() => buildCondensationSummary(peers, passiveRows), [peers, passiveRows]);
+  const summary = useMemo(() => buildCondensationSummary(peers, passiveRows, protection), [peers, passiveRows, protection]);
   if (peers.length === 0) return null;
+  if(protectionError)return <section role="alert" className="p-4 text-sm text-bad">Condensation recommendations paused: {protectionError}</section>;
 
   return (
     <section className="border-b border-line bg-abyss/25 px-5 py-4">
@@ -107,7 +112,7 @@ export function CondensationSummaryPanel({
         <div>
           <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-amber">Condensation intelligence</div>
           <div className="mt-0.5 max-w-3xl text-[11px] leading-relaxed text-ink-faint">
-            ATLAS first builds a small protected keeper core, then judges the remaining duplicates against that roster. Safe means the useful evidence is still represented somewhere in the keeper core; Likely Fodder exposes minor convenience tradeoffs instead of pretending they are risk-free.
+            ATLAS first protects sole trait carriers and manually reserved Pals across the active scope, then builds a species keeper core. Counts use all scoped copies of this species, regardless of inventory filters. Safe means the useful evidence is still represented somewhere in the keeper core; Likely Fodder exposes minor convenience tradeoffs instead of pretending they are risk-free.
           </div>
         </div>
         <div className="grid grid-cols-2 gap-2 font-mono text-[9px] uppercase tracking-wider text-ink-faint lg:grid-cols-4">

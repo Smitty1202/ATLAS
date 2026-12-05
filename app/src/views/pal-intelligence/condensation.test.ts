@@ -150,3 +150,14 @@ describe("Condensation Intelligence", () => {
     expect(summary.targets.length > 0).toBe(true);
   });
 });
+
+
+test("collection-protected last negative carrier and manually reserved copies cannot be recommended as fodder",()=>{
+ const weak=pal({instance_id:A,passives:["Clumsy"],ivs:{hp:20,attack:20,defense:20}});
+ const strong=pal({instance_id:B,level:40,ivs:{hp:80,attack:80,defense:80}});
+ const protection=new Map([[A.map(n=>n.toString(16).padStart(2,"0")).join(""),["Last current carrier in this scope: Clumsy.","Manually protected breeding stock."]]]);
+ const result=buildCondensationSummary([weak,strong],rows,protection);
+ expect(materialFor(result,A)?.kind).toBe("protected");
+ expect(materialFor(result,A)?.reasons).toContain("Manually protected breeding stock.");
+ expect(result.safeMaterialCount).toBe(0);
+});
