@@ -5,6 +5,7 @@ import Progress from "./views/Progress";
 import PalIntelligence from "./views/PalIntelligence";
 import Solver from "./views/Solver";
 import BasePlanner from "./views/BasePlanner";
+import PassiveLibrary from "./views/PassiveLibrary";
 import Paldex from "./views/Paldex";
 import IvLab from "./views/IvLab";
 import MapView from "./views/map/MapView";
@@ -53,6 +54,8 @@ function NavIcon({ view }: { view: View }) {
         <path d="M3 7l9 4 9-4M12 11v10" />
       </svg>
     );
+  if (view === "passivelibrary")
+    return <svg {...common}><path d="M4 4h4v16H4zm6 0h4v16h-4zm6 1 3-1 4 15-3 1z"/></svg>;
   if (view === "baseplanner")
     return <svg {...common}><path d="M3 21V10l6 3V9l6 4V3h4l2 18Z"/><path d="M7 17h2m4 0h2m4 0h1"/></svg>;
   if (view === "solver")
@@ -113,6 +116,7 @@ const NAV: { id: View; label: string; hint: string }[] = [
   { id: "save", label: "Save Inspector", hint: "Roster" },
   { id: "progress", label: "Progress", hint: "Dashboard" },
   { id: "intel", label: "Pal Intelligence", hint: "Inventory" },
+  { id: "passivelibrary", label: "Passive Library", hint: "Trait collection" },
   { id: "solver", label: "Solver", hint: "Breeding plans" },
   { id: "baseplanner", label: "Base Planner", hint: "Empire management" },
   { id: "ivlab", label: "IV Lab", hint: "Stat breeding" },
@@ -1134,7 +1138,7 @@ function Shell() {
 
         <div className="mx-4 mb-3 h-px bg-line-soft" />
 
-        <ul className="flex flex-col gap-0.5 px-2.5">
+        <ul className="min-h-0 overflow-y-auto flex flex-col gap-0.5 px-2.5">
           {NAV.map((item) => {
             const active = view === item.id;
             return (
@@ -1245,6 +1249,7 @@ function Shell() {
             {view === "intel" && <PalIntelligence />}
             {view === "solver" && <Solver />}
             {view === "baseplanner" && <BasePlanner />}
+            {view === "passivelibrary" && <PassiveLibrary />}
             {view === "ivlab" && <IvLab />}
             {view === "paldex" && <Paldex />}
             {view === "worldmap" && <MapView />}

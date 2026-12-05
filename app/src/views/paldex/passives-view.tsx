@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { invoke } from "../../lib/tauri";
+import { useAppState } from "../../state";
 import type { PassiveEntry } from "../../lib/types";
 import { PassiveCard } from "../../components/passive-card";
 import { DexTabs, type DexTab } from "../../components/dex-tabs";
@@ -28,6 +29,7 @@ export default function PassivesIndex({
   tab: DexTab;
   onTab: (t: DexTab) => void;
 }) {
+  const {setView}=useAppState();
   const [passives, setPassives] = useState<PassiveEntry[]>([]);
   const [query, setQuery] = useState("");
 
@@ -84,6 +86,7 @@ export default function PassivesIndex({
             value={query}
             onChange={(e) => setQuery(e.currentTarget.value)}
           />
+          <button className="rounded-md border border-line px-3 py-1.5 text-xs text-amber" onClick={()=>setView("passivelibrary")}>Open Passive Library</button>
           <button
             onClick={() => setQuery("")}
             disabled={!query}

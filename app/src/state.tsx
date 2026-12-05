@@ -45,7 +45,7 @@ import type { QueueSeedSpec } from "./components/queue-panel";
 import { handoffView, type ToolHandoff } from "./lib/tool-handoff";
 import { hexGuid } from "./components/palbox/selectors";
 
-export type View = "save" | "progress" | "intel" | "solver" | "paldex" | "ivlab" | "worldmap" | "baseplanner";
+export type View = "save" | "progress" | "intel" | "solver" | "paldex" | "ivlab" | "worldmap" | "baseplanner" | "passivelibrary";
 
 export type MapFocusFilter =
   | "fastTravel"
