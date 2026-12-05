@@ -24,7 +24,7 @@ import { PassivePicker } from "../components/passive-picker";
 import { PassivePresets } from "../components/passive-presets";
 import { MovePicker } from "../components/move-picker";
 import { PinPicker, MAX_PINS } from "../components/pin-picker";
-import { resolveCarrierPin } from "../lib/passive-acquisition";
+import { resolveCarrierPin, unavailablePins } from "../lib/passive-acquisition";
 import {
   QueuePanel,
   readQueue,
@@ -838,6 +838,8 @@ export default function Solver() {
   // The roster the classifier reads (silently refreshed on the save-changed
   // watcher event, so the memos below re-run for free when the save reloads).
   const pals = useMemo(() => saveSummary?.pals ?? [], [saveSummary]);
+  const invalidPins=useMemo(()=>unavailablePins(pins,pals,playerScope),[pins,pals,playerScope]);
+  const pinBlocked=!!handoffPinError||invalidPins.length>0;
   // The saved plan the current result was loaded from (null for live/session
   // results); its id is the stable tracking identity.
   const trackedId = restoredFrom?.id ?? null;
@@ -928,7 +930,7 @@ export default function Solver() {
     [speciesList],
   );
   // "Add current target" and pinning need a save loaded and a target chosen.
-  const canAdd = saveDir.trim() !== "" && species.trim() !== "";
+  const canAdd = saveDir.trim() !== "" && species.trim() !== "" && !pinBlocked;
 
   // Active-skill flags (can_inherit / has_skill_fruit) + the target's own
   // level-up learnset drive the client-side ADVISORY move warnings. Both are
@@ -998,6 +1000,7 @@ export default function Solver() {
   }
 
   async function runSolve() {
+    if(pinBlocked)return;
     const outcome = await solve(buildSpec());
     if (!outcome) return; // errored or cancelled — nothing to record
     const timestamp = Date.now();
@@ -1035,6 +1038,7 @@ export default function Solver() {
     setIncludeWild(false);
     setCatching("breeding_only");
     setHandoffNote(null);
+    setHandoffPinError("");
     closeNaming();
     reset();
     setSolveSession(null);
@@ -1048,6 +1052,7 @@ export default function Solver() {
   }
 
   function addToQueue() {
+    if(pinBlocked)return;
     setQueue((q) => [...q, { id: crypto.randomUUID(), spec: buildSpec() }]);
   }
   function removeEntry(id: string) {
@@ -1066,6 +1071,8 @@ export default function Solver() {
 
   // Sync the briefing form to a request (shared by load + import).
   function applyRequestToForm(r: SolveRequest) {
+    setHandoffNote(null);
+    setHandoffPinError("");
     setSpecies(r.target_species);
     setPassives(r.required_passives ?? []);
     setMoves(r.required_moves ?? []);
@@ -1166,7 +1173,7 @@ export default function Solver() {
     clearPlanLink();
   }, [pendingPlanCode, saveSummary, importPlanCode, clearPendingPlanCode]);
 
-  const canSolve = saveDir.trim() !== "" && species.trim() !== "" && !solving;
+  const canSolve = saveDir.trim() !== "" && species.trim() !== "" && !solving && !pinBlocked;
 
   return (
     <div className="flex h-full">
@@ -1209,8 +1216,7 @@ export default function Solver() {
             <p className="mt-1 text-[11px] leading-relaxed text-ink-dim">
               {handoffNote.reason}
             </p>
-            {handoffPinError&&<p role="alert" className="text-xs text-amber mt-1">{handoffPinError}</p>}
-            {handoffNote.pinnedCarrierId&&!handoffPinError&&<p className="text-xs text-ink-faint mt-1">Parent pin requested: {handoffNote.pinnedCarrierId.slice(-6)}. Review the active pins below.</p>}
+            {handoffNote.pinnedCarrierId&&pins.some(p=>hexGuid(p)===handoffNote.pinnedCarrierId)&&<p className="text-xs text-ink-faint mt-1">Parent pin requested: {handoffNote.pinnedCarrierId.slice(-6)}. Review the active pins below.</p>}
             {handoffNote.subject.instanceLabel && (
               <div className="mt-1 font-mono text-[10px] text-ink-faint">
                 Context: {handoffNote.subject.instanceLabel}
@@ -1432,6 +1438,7 @@ export default function Solver() {
           )}
         </div>
 
+        {pinBlocked&&<div role="alert" className="rounded border border-amber/50 p-3 text-xs text-amber space-y-2"><p>{handoffPinError||"One or more pinned parents are unavailable in the current save or player scope."} Review before solving or adding this target to the queue.</p>{invalidPins.length>0&&<p>Unavailable pins: {invalidPins.map(p=>hexGuid(p).slice(-6)).join(", ")}</p>}<button className="rounded border border-line px-2 py-1 text-ink" onClick={()=>{const invalid=new Set(invalidPins.map(hexGuid));setPins(old=>old.filter(p=>!invalid.has(hexGuid(p))));setHandoffPinError("");}}>Clear unavailable pins and continue</button></div>}
         <BreedingSetupPanel />
 
         <button
