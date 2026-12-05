@@ -258,6 +258,9 @@ pub struct SolverConfig {
     /// catch->breed plans. Default false (owned pals only). Gates
     /// [`Self::max_wild_pals`] via [`Self::effective_max_wild`].
     pub include_wild: bool,
+    /// Require a bred or newly caught target; existing Pals can still be parents.
+    #[serde(default)]
+    pub require_new_pal: bool,
     /// Effort ceiling in seconds; refs above this are discarded
     /// (palcalc `MaxEffort`, default 7 days).
     pub max_effort_secs: f64,
@@ -311,6 +314,7 @@ impl Default for SolverConfig {
             max_wild_pals: 10,
             max_input_irrelevant_passives: 3,
             include_wild: false,
+            require_new_pal: false,
             max_effort_secs: 7.0 * 24.0 * 3600.0,
             result_limit: 3,
             cake: CakeKind::Normal,

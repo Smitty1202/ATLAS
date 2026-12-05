@@ -116,6 +116,8 @@ export interface SolveRequest {
   /** "Include pals I don't own": seed the search with wild-catchable species as
    * CATCH steps so same-species-only legendaries (Jetragon, …) get plans. */
   include_wild?: boolean;
+  /** Need an additional worker; owned Pals may be parents, not the result. */
+  require_new_pal?: boolean;
   max_irrelevant?: number;
   /** Catch policy, only meaningful when `include_wild` is true. Defaults to
    * `"breeding_only"` server-side: pure owned breeding, auto-falling back to

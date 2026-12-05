@@ -48,5 +48,5 @@ export function acquisitionInfo(id:string,pairs:readonly ReversePair[]|undefined
 /** Queue one representative recipe per project. Quantity is UI metadata only,
  * stripped before any solver request; the current backend cannot model batches. */
 export function projectSeed(project:WorkerProject,includeWild:boolean):QueueSeedSpec{
-  return {target_species:project.speciesName,required_passives:[...project.required],max_steps:5,max_irrelevant:1,include_wild:includeWild,catching:"breeding_only",plannedQuantity:project.quantity};
+  return {target_species:project.speciesName,required_passives:[...project.required],max_steps:5,max_irrelevant:1,include_wild:includeWild,catching:"breeding_only",...(project.missing>0?{require_new_pal:true}:{}),plannedQuantity:project.quantity};
 }

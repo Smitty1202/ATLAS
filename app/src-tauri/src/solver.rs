@@ -35,6 +35,9 @@ pub struct SolveRequest {
     pub required_passives: Vec<String>,
     pub max_steps: Option<u32>,
     pub include_wild: Option<bool>,
+    /// Require a new Pal for a workforce shortage, without excluding owned parents.
+    #[serde(default)]
+    pub require_new_pal: bool,
     pub max_irrelevant: Option<u8>,
     /// Catch policy (only meaningful when `include_wild` is set). Defaults to
     /// `BreedingOnly` — prefer pure owned breeding, fall back to catch-assisted
@@ -288,6 +291,7 @@ fn build_request(
     }
     // Surgery-table / gender-reverser relaxations pass straight through as the
     // shared serde shapes (`max_implants` is clamped 0..=4 inside the solver).
+    cfg.require_new_pal = req.require_new_pal;
     cfg.surgery = req.surgery.clone();
     cfg.gender_reverser = req.gender_reverser;
     cfg.skill_fruit = req.skill_fruit;
@@ -732,6 +736,7 @@ mod tests {
         .expect("legacy payload must still deserialize");
         assert!(req.required_moves.is_empty(), "required_moves defaults empty");
         assert!(req.skill_fruit.is_none(), "skill_fruit defaults off");
+        assert!(!req.require_new_pal, "owned targets remain allowed by default");
     }
 
     #[test]
@@ -754,6 +759,7 @@ mod tests {
             gender_reverser: None,
             required_moves: vec![],
             skill_fruit: None,
+            require_new_pal: false,
         };
         let resp = run(&testdata_dir(), req).expect("solve should succeed");
         assert!(!resp.plans.is_empty(), "expected >=1 plan");
@@ -798,6 +804,7 @@ mod tests {
             gender_reverser: None,
             required_moves: vec![],
             skill_fruit: None,
+            require_new_pal: false,
         };
         let resp = run(&testdata_dir(), req).expect("solve should succeed");
         assert!(!resp.plans.is_empty(), "expected an owned-breeding plan for Anubis");
@@ -839,6 +846,7 @@ mod tests {
             gender_reverser: None,
             required_moves: vec![],
             skill_fruit: None,
+            require_new_pal: false,
         };
         let resp = run(&testdata_dir(), req).expect("solve with ivs+cake should succeed");
         assert!(!resp.plans.is_empty(), "expected a plan with modest IVs + mushroom cake");
@@ -895,6 +903,7 @@ mod tests {
             gender_reverser: None,
             required_moves: vec![],
             skill_fruit: None,
+            require_new_pal: false,
         };
         let resp = run_queue(&dir, vec![mk("Anubis"), mk("Anubis")], false)
             .expect("queue solve should succeed");
