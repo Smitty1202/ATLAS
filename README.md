@@ -14,7 +14,7 @@ opened **read-only**; ATLAS never writes Palworld save files.
 |---|---|
 | Product | Smitty's ATLAS |
 | Expansion | Advanced Tracking, Location, Analysis & Statistics |
-| Current version | 0.7.1 |
+| Current version | 0.8.0 |
 | Repository | <https://github.com/Smitty1202/ATLAS> |
 | Imported baseline | Pal Lab v1.10.1 (`e21ec37f643e2ca913cbf2de4f5898bc5fef70d5`) |
 
@@ -38,6 +38,25 @@ same UI as a browser app. The web deployment target for ATLAS is
 | ![World map](docs/screenshots/map.png) | ![Pal-dex](docs/screenshots/dex.png) |
 
 ## Features
+
+**Passive Library**
+- Browse the Pal-facing trait catalog by name, effect, rank, special tier,
+  current ownership and single-carrier status.
+- Inspect exact carriers in the active save/player/guild scope, including
+  locations and other passives; open individual Pals in Pal-dex.
+- Track current collection coverage and desktop discovery history, including
+  previously acquired traits and first-observed dates from this version onward.
+- Check named and Bible preset coverage, build a persistent acquisition wishlist,
+  and add a preset's missing traits in one click.
+- Open Solver with a selected offspring species and trait, optionally pinning
+  a directly eligible carrier. Unavailable active pins require review.
+- Preserve sole trait carriers in Condensation Intelligence and share manual
+  breeding stock reservations with Base Planner. Optional sole-carrier exclusion
+  for workforce planning is off by default.
+- History is local per installation and save source/player scope, not a universal
+  world identity or synchronized account. Collection/protection recommendations
+  are advisory, not game locks. See the
+  [Passive Library smoke checklist](docs/PASSIVE-LIBRARY-SMOKE-TEST.md).
 
 **Base Planner**
 - Four customizable empire templates from the Base Building & Breeding Bible
