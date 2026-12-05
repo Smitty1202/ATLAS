@@ -22,3 +22,8 @@ History begins at successful loads on this version. It is local per desktop inst
 - Add a trait to the wishlist, then add the currently missing traits of a preset. Confirm deduplication, filter, acquired/missing counts, and persistence after restart. Acquired entries stay until manually removed.
 - With a selected player scope, confirm guild-only workers are shown in the collection but cannot be pinned; direct-owned carriers can be pinned. Choose a different offspring species, pin a carrier, and open Solver. Verify the exact instance appears in PinPicker, and no solve runs automatically. Clear the pin and repeat.
 - Check that loss of the selected carrier before handoff requires explicit clearing or another choice. Acquisition hints distinguish special tiers but are not exact source or probability tables.
+
+## Integrated checks
+- On a narrow window, select a trait near the end of the list; its details must be brought into view without scrolling past the entire catalog. Select the same trait again without losing the configured target or pin.
+- With a live Solver pin, switch player scope or reload a save without the carrier. Solve and Add current target must be disabled until unavailable pins are explicitly cleared. Existing queued requests are unchanged and still validated by the backend.
+- Run the full Base Planner confirmation smoke checklist as a regression check before public release.

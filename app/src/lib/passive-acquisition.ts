@@ -38,6 +38,10 @@ export function resolveCarrierPin(id:string,pals:readonly OwnedPal[],scope:strin
  const pal=pals.find(p=>hexGuid(p.instance_id)===id&&eligibleSolverCarrier(p,scope)&&(!traitId||p.passives.includes(traitId)));
  return pal?pal.instance_id:null;
 }
+/** Active pins can become invalid after a watcher reload or player switch. */
+export function unavailablePins(pins:readonly Guid[],pals:readonly OwnedPal[],scope:string):Guid[]{
+ return pins.filter(pin=>!resolveCarrierPin(hexGuid(pin),pals,scope));
+}
 export function acquisitionHint(passive:PassiveEntry,eligibleCount:number):string{
  if(eligibleCount>0)return "A current carrier is available in the Solver's ownership scope. Choose an offspring species and review a breeding route; inheritance is not guaranteed.";
  if(passive.tier==="worldtree")return "World Tree tier. No eligible carrier is currently recorded. Acquire a World Tree source first; the catalog does not establish the exact reward source or odds.";
