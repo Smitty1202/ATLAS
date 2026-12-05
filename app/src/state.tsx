@@ -44,6 +44,7 @@ import type {
 import type { QueueSeedSpec } from "./components/queue-panel";
 import { handoffView, type ToolHandoff } from "./lib/tool-handoff";
 import { hexGuid } from "./components/palbox/selectors";
+import { recordPassiveHistory, type PassiveHistory } from "./lib/passive-history";
 
 export type View = "save" | "progress" | "intel" | "solver" | "paldex" | "ivlab" | "worldmap" | "baseplanner" | "passivelibrary";
 
@@ -282,6 +283,8 @@ export interface AppState {
   saveDir: string;
   /** Parsed summary of the loaded save, or null when none is loaded. */
   saveSummary: SaveSummary | null;
+  passiveHistory: PassiveHistory | null;
+  passiveHistoryError: string;
   /** True while `loadSave` is in flight. */
   saveLoading: boolean;
   /** True only during the one-shot boot auto-load of a persisted save. Gates the
@@ -435,6 +438,8 @@ const Ctx = createContext<AppState | null>(null);
 export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [saveDir, setSaveDir] = useState("");
   const [saveSummary, setSaveSummary] = useState<SaveSummary | null>(null);
+  const [passiveHistory,setPassiveHistory]=useState<PassiveHistory|null>(null);
+  const [passiveHistoryError,setPassiveHistoryError]=useState("");
   const [saveLoading, setSaveLoading] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [lastSaveDir, setLastSaveDir] = useState<string>(readLastSaveDir);
@@ -576,6 +581,13 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     setToast({ text, nonce: Date.now() });
   }, []);
 
+  const observePassives = useCallback((dir:string,summary:SaveSummary)=>{
+    // Browser saveDir is only a folder label, not a stable source identity.
+    if(!caps.isTauri)return;
+    try{setPassiveHistory(recordPassiveHistory(dir,summary));setPassiveHistoryError("");}
+    catch(e){setPassiveHistory(null);setPassiveHistoryError("Discovery history unavailable: "+(e instanceof Error?e.message:String(e)));}
+  },[]);
+
   const loadSave = useCallback(async (dir: string) => {
     const trimmed = dir.trim();
     if (!trimmed) return;
@@ -597,6 +609,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
           : await invoke<SaveSummary>("load_save", { saveDir: trimmed });
       setSaveSummary(summary);
       setSaveDir(trimmed);
+      observePassives(trimmed,summary);
       setLastSaveDir(trimmed);
       pushRecent(trimmed, summary);
       // Resolve the persisted scope for this world. First load of a
@@ -633,7 +646,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     } finally {
       setSaveLoading(false);
     }
-  }, [pushRecent]);
+  }, [pushRecent, observePassives]);
 
   // Silent re-read of the *current* save (fired by the `save-changed` watcher
   // event). It never touches `saveDir` or `saveLoading`, so solver plans and
@@ -655,13 +668,17 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
               saveId: xbox.saveId,
             })
           : await invoke<SaveSummary>("load_save", { saveDir: dir });
+      // A watcher read that finishes after switching/unloading must not replace
+      // the newly loaded world or be attributed to its discovery history.
+      if(saveDirRef.current!==dir)return;
       setSaveSummary(summary);
+      observePassives(dir,summary);
       pushRecent(dir, summary);
       showToast("Save reloaded");
     } catch {
       // A transient read (mid-write) failure keeps the last-good summary.
     }
-  }, [pushRecent, showToast]);
+  }, [pushRecent, showToast, observePassives]);
 
   const clearSave = useCallback(() => {
     setSaveSummary(null);
@@ -855,6 +872,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     () => ({
       saveDir,
       saveSummary,
+      passiveHistory,
+      passiveHistoryError,
       saveLoading,
       booting,
       saveError,
@@ -912,6 +931,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     [
       saveDir,
       saveSummary,
+      passiveHistory,
+      passiveHistoryError,
       saveLoading,
       booting,
       saveError,
