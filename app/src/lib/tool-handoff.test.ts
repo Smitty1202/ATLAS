@@ -43,3 +43,10 @@ describe("Pal Intelligence tool handoffs", () => {
     ).toBeUndefined();
   });
 });
+
+ test("explicit carrier pin is independent of offspring species and ordinary instance context",()=>{
+ const id="01"+"00".repeat(15);
+ expect(buildSolverHandoff(subject,{source:"passive-library",pinnedCarrierId:id})?.pinnedCarrierId).toBe(id);
+ expect(buildSolverHandoff(subject)?.pinnedCarrierId).toBeUndefined();
+ expect(buildSolverHandoff(subject,{pinnedCarrierId:"invalid"})?.pinnedCarrierId).toBeUndefined();
+ });
