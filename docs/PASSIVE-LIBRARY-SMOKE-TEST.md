@@ -11,3 +11,9 @@ Use the Windows installer and a backed-up save. ATLAS only reads game saves.
 - Verify at a 1024x640 window and at normal resolution.
 
 History begins at successful loads on this version. It is local per desktop installation, keyed by source path/sentinel and player scope, not a globally unique world ID. A renamed/moved directory or changed server connection may need a separate history; a different world replacing the same directory can reuse the old source history. Browser/fixture history is disabled because folder labels are not stable identity. Parser warnings may mean incomplete current counts. No automatic sync, import/export, historical reconstruction, or save writes.
+
+## Trait protection
+- Protect a carrier in Passive Library; switch to Base Planner and verify its manual reservation, then open Condensation Intelligence for that species and verify the protected reason. Remove the manual reservation from either view and recheck.
+- Verify a sole carrier of any catalog trait, including negative ones, is protected in condensation even when location filters hide other peers. Acquiring a second distinct carrier removes the automatic sole-carrier reason but not a manual reservation.
+- Toggle optional single-carrier workforce reservation; it must exclude sole carriers only while enabled, leaving manual reservations unchanged.
+- Confirm Solver still sees manually protected stock. Protection is advisory and does not lock in-game Pals. Multiple individually safe or likely candidates may still create losses when removed together; review batch actions in-game.

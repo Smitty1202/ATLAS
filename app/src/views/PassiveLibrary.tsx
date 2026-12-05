@@ -12,6 +12,8 @@ import {hexGuid} from "../components/palbox/selectors";
 import {BIBLE_PRESETS} from "../lib/base-templates";
 import {readPresets,type PassivePreset} from "../lib/passive-presets";
 import {buildSolverHandoff} from "../lib/tool-handoff";
+import {readReservations} from "../lib/base-workforce";
+import {toggleCarrierReservation} from "../lib/trait-protection";
 
 const field="rounded-md border border-line bg-abyss px-3 py-2 text-sm text-ink";
 const btn="rounded-md border border-line px-3 py-1.5 text-xs text-ink-dim hover:border-amber/60 hover:text-amber disabled:opacity-40";
@@ -36,6 +38,10 @@ export default function PassiveLibrary(){
   const [presets,setPresets]=useState<PassivePreset[]>([]);
   const [presetError,setPresetError]=useState("");
   const [presetName,setPresetName]=useState("WT-W24");
+  const [reservationBoot]=useState(()=>{try{return {ids:readReservations(),error:""};}catch(e){return {ids:[],error:errorText(e)};}});
+  const [reserved,setReserved]=useState(reservationBoot.ids);
+  const [reservationError,setReservationError]=useState(reservationBoot.error);
+  function toggleProtection(id:string){try{setReserved(toggleCarrierReservation(id));setReservationError("");}catch(e){setReservationError(errorText(e));}}
   useEffect(()=>{
     let live=true;setError("");setSpeciesError("");
     invoke<PassiveEntry[]>("list_passives").then(p=>{if(live)setCatalog(p);}).catch(e=>{if(live)setError("Could not load passive catalog: "+errorText(e));});
@@ -94,8 +100,10 @@ export default function PassiveLibrary(){
         <PassiveCard passive={detail.passive}/>
         <p className={"text-sm "+statusColor[detail.status]}>{detail.status==="owned"?detail.carriers.length+" current carrier(s)":discoveries!==null?discoveryLabel[discoveryStatus(detail,discoveries)]:statusLabel[detail.status]}</p>
         {discoveries?.has(detail.passive.id)&&<p className="text-xs text-ink-faint">First observed by ATLAS: {new Date(discoveries.get(detail.passive.id)!).toLocaleString()}</p>}
-        {detail.carriers.length===1&&<p className="text-xs text-amber">Only one carrier in this scope. Review before condensing, selling or releasing.</p>}
-        <div className="max-h-[48vh] overflow-auto space-y-2">{detail.carriers.map(p=>{const name=names.get(p.character_id)??p.character_id;return <div key={hexGuid(p.instance_id)} className="rounded border border-line p-2 text-xs"><div className="flex gap-2 items-center"><PalIcon id={p.character_id} name={name} size={36}/><div className="min-w-0 flex-1"><strong>{p.nickname||name}{p.nickname?" ("+name+")":""}</strong><div className="text-ink-faint">{genderView(p.gender).label} · Lv {p.level} · Rank {p.rank}/4 · {containerLabel(p.container_kind)} · {hexGuid(p.instance_id).slice(-6)}</div></div></div><p className="mt-1 text-ink-dim">{p.passives.map(id=>traitNames.get(id)??id).join(" · ")}</p><div className="flex flex-wrap gap-1 mt-2"><button className={btn} onClick={()=>requestDex(p.character_id,hexGuid(p.instance_id))}>Inspect Pal</button><button className={btn} disabled={!names.has(p.character_id)} onClick={()=>setTarget(p.character_id)}>Use species as target</button></div></div>;})}</div>
+        {detail.carriers.length===1&&<p className="text-xs text-amber">Only one carrier in this scope. Automatically protected in Condensation Intelligence; review before selling or releasing in-game.</p>}
+        {reservationError&&<p role="alert" className="text-xs text-bad">Protection unavailable: {reservationError}</p>}
+        <p className="text-xs text-ink-faint">Manual protection reserves this instance in Base Planner and Condensation Intelligence. It remains usable by Solver and is not an in-game lock.</p>
+        <div className="max-h-[48vh] overflow-auto space-y-2">{detail.carriers.map(p=>{const name=names.get(p.character_id)??p.character_id;return <div key={hexGuid(p.instance_id)} className="rounded border border-line p-2 text-xs"><div className="flex gap-2 items-center"><PalIcon id={p.character_id} name={name} size={36}/><div className="min-w-0 flex-1"><strong>{p.nickname||name}{p.nickname?" ("+name+")":""}</strong><div className="text-ink-faint">{genderView(p.gender).label} · Lv {p.level} · Rank {p.rank}/4 · {containerLabel(p.container_kind)} · {hexGuid(p.instance_id).slice(-6)}</div></div></div><p className="mt-1 text-ink-dim">{p.passives.map(id=>traitNames.get(id)??id).join(" · ")}</p><div className="flex flex-wrap gap-1 mt-2"><button className={btn} onClick={()=>requestDex(p.character_id,hexGuid(p.instance_id))}>Inspect Pal</button><button className={btn+(reserved.includes(hexGuid(p.instance_id))?" text-good":"")} aria-pressed={reserved.includes(hexGuid(p.instance_id))} disabled={!!reservationBoot.error} onClick={()=>toggleProtection(hexGuid(p.instance_id))}>{reserved.includes(hexGuid(p.instance_id))?"Remove protection":"Protect breeding stock"}</button><button className={btn} disabled={!names.has(p.character_id)} onClick={()=>setTarget(p.character_id)}>Use species as target</button></div></div>;})}</div>
         <div className="border-t border-line pt-3 space-y-2"><h3 className="font-semibold text-sm">Breed this trait</h3><p className="text-xs text-ink-dim">Choose the desired offspring species, not necessarily a carrier's species. Opens Solver with this trait; does not automatically breed or pin parents.</p><select className={field+" w-full"} aria-label="Desired offspring species" value={target} onChange={e=>setTarget(e.currentTarget.value)}><option value="">Choose target species…</option>{[...species].sort((a,b)=>a.name.localeCompare(b.name)).map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select><button className={btn} disabled={!target||!saveSummary} onClick={openSolver}>Open Solver</button></div>
       </>}</aside>
     </div></>}
