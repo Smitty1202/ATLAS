@@ -13,7 +13,9 @@ test("groups equal trait sets across presets, not distinct builds; counts only d
 });
 test("quantity is metadata on a single representative recipe",()=>{
  const p=groupProjects([slot(["A"]),slot(["A"])])[0];
- expect(projectSeed(p,true)).toEqual({target_species:"X",required_passives:["A"],max_steps:5,max_irrelevant:1,include_wild:true,catching:"breeding_only",plannedQuantity:2});
+ expect(projectSeed(p,true)).toEqual({target_species:"X",required_passives:["A"],max_steps:5,max_irrelevant:1,include_wild:true,catching:"breeding_only",require_new_pal:true,plannedQuantity:2});
+ const improve=groupProjects([slot(["A"],"improve")])[0];
+ expect(projectSeed(improve,false).require_new_pal).toBeUndefined();
 });
 const pair:ReversePair={parent1:"X",parent2:"X",kind:"rank",parent1_gender:null,parent2_gender:null};
 function pal(n:number,gender:OwnedPal["gender"]):OwnedPal{return {instance_id:[n,...Array(15).fill(0)],character_id:"X",gender,is_human:false,is_boss:false,is_lucky:false,level:1,rank:0,passives:[],active_skills:[],ivs:{hp:0,attack:0,defense:0},nickname:null,owner_player_uid:null,container_id:null,slot_index:null,container_kind:"Palbox"};}

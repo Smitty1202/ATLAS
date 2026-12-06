@@ -181,3 +181,57 @@ fn queue_stops_on_failure() {
     assert!(q.items[1].plans.is_empty(), "item 2 fails (unsatisfiable pin)");
     assert!(!q.items[1].pins_satisfied, "failing item reports pins unsatisfied");
 }
+
+#[test]
+fn procurement_shortage_breeds_another_worker_using_the_owned_match_as_parent() {
+    let gd = GameData::get();
+    let target = gd.species_index("JetDragon").expect("Jetragon in pack");
+    let mut matching = owned(gd, target, Gender::Male, 1);
+    matching.passives.push("Runner".into());
+    let partner = owned(gd, target, Gender::Female, 2);
+    let mut spec = TargetSpec::new(TargetPal::Species(target));
+    spec.required_passives.push("Runner".into());
+
+    let ordinary = QueueItem {
+        spec,
+        cfg: SolverConfig {
+            result_limit: 1,
+            max_solver_iterations: 1,
+            ..owned_only()
+        },
+        catching: Catching::BreedingOnly,
+    };
+    let mut shortage = ordinary.clone();
+    shortage.cfg.require_new_pal = true;
+
+    let pool = [matching, partner];
+    let queue = solve_queue(gd, &pool, &[ordinary, shortage.clone()], false);
+    assert_eq!(queue.items[0].plans[0].total_steps, 0, "ordinary queue still finds the owned match");
+    let replacement = &queue.items[1].plans[0];
+    assert_eq!(replacement.total_steps, 1);
+    assert!(matches!(replacement.root.source, PlanSource::Bred));
+    assert!(has_owned_child_species(&replacement.root, target));
+
+    let no_partner = solve_queue(gd, &pool[..1], &[shortage], false);
+    assert!(no_partner.items[0].plans.is_empty(), "the same Pal cannot fill both slots");
+}
+
+#[test]
+fn procurement_shortage_does_not_suppress_opted_in_catch_fallback() {
+    let gd = GameData::get();
+    let target = gd.species_index("JetDragon").expect("Jetragon in pack");
+    let item = QueueItem {
+        spec: TargetSpec::new(TargetPal::Species(target)),
+        cfg: SolverConfig {
+            require_new_pal: true,
+            include_wild: true,
+            max_solver_iterations: 0,
+            result_limit: 1,
+            ..owned_only()
+        },
+        catching: Catching::BreedingOnly,
+    };
+    let queue = solve_queue(gd, &[owned(gd, target, Gender::Male, 1)], &[item], false);
+    assert!(queue.items[0].fallback_used);
+    assert!(matches!(queue.items[0].plans[0].root.source, PlanSource::Wild { .. }));
+}
