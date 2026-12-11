@@ -46,7 +46,7 @@ import { handoffView, type ToolHandoff } from "./lib/tool-handoff";
 import { hexGuid } from "./components/palbox/selectors";
 import { recordPassiveHistory, type PassiveHistory } from "./lib/passive-history";
 
-export type View = "save" | "progress" | "intel" | "solver" | "paldex" | "ivlab" | "worldmap" | "baseplanner" | "passivelibrary";
+export type View = "save" | "progress" | "intel" | "solver" | "paldex" | "ivlab" | "worldmap" | "baseplanner" | "passivelibrary" | "expeditions";
 
 export type MapFocusFilter =
   | "fastTravel"

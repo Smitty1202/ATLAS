@@ -1,0 +1,1507 @@
+{
+  "schema": 1,
+  "referenceVersion": "1.0.8 reference snapshot",
+  "checked": "2026-12-11",
+  "routes": [
+    {
+      "id": "grass",
+      "name": "Verdant Hollow",
+      "region": "Windswept Hills",
+      "boss": "Rayne Syndicate Tower",
+      "mode": "normal",
+      "minutes": 30,
+      "firepower": 25000,
+      "element": null,
+      "count": 0,
+      "rewards": [
+        {
+          "item": "Ancient Civilization Parts",
+          "min": 1,
+          "max": 2,
+          "chance": 100
+        },
+        {
+          "item": "Ancient Pal Manuscript",
+          "min": 5,
+          "max": 7,
+          "chance": 100
+        },
+        {
+          "item": "Mega Sphere",
+          "min": 3,
+          "max": 7,
+          "chance": 100
+        },
+        {
+          "item": "Ore",
+          "min": 30,
+          "max": 50,
+          "chance": 100
+        },
+        {
+          "item": "Pal Sphere",
+          "min": 5,
+          "max": 10,
+          "chance": 100
+        },
+        {
+          "item": "Paldium Fragment",
+          "min": 10,
+          "max": 30,
+          "chance": 100
+        },
+        {
+          "item": "Small Pal Soul",
+          "min": 3,
+          "max": 5,
+          "chance": 100
+        },
+        {
+          "item": "Cavern Mushroom",
+          "min": 2,
+          "max": 5,
+          "chance": 50
+        },
+        {
+          "item": "Chikipi Poultry",
+          "min": 3,
+          "max": 8,
+          "chance": 50
+        },
+        {
+          "item": "Lamball Mutton",
+          "min": 3,
+          "max": 8,
+          "chance": 50
+        },
+        {
+          "item": "Mushroom",
+          "min": 3,
+          "max": 10,
+          "chance": 50
+        }
+      ]
+    },
+    {
+      "id": "forest",
+      "name": "Secret Realm of the Forest",
+      "region": "Bamboo Groves",
+      "boss": "Free Pal Alliance Tower",
+      "mode": "normal",
+      "minutes": 30,
+      "firepower": 56000,
+      "element": "Grass",
+      "count": 15,
+      "rewards": [
+        {
+          "item": "Ancient Civilization Parts",
+          "min": 2,
+          "max": 3,
+          "chance": 100
+        },
+        {
+          "item": "Ancient Pal Manuscript",
+          "min": 7,
+          "max": 10,
+          "chance": 100
+        },
+        {
+          "item": "Bellanoir's Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 100
+        },
+        {
+          "item": "Giga Sphere",
+          "min": 3,
+          "max": 6,
+          "chance": 100
+        },
+        {
+          "item": "Mega Sphere",
+          "min": 4,
+          "max": 8,
+          "chance": 100
+        },
+        {
+          "item": "Ore",
+          "min": 30,
+          "max": 50,
+          "chance": 100
+        },
+        {
+          "item": "Paldium Fragment",
+          "min": 20,
+          "max": 40,
+          "chance": 100
+        },
+        {
+          "item": "Cavern Mushroom",
+          "min": 3,
+          "max": 7,
+          "chance": 50
+        },
+        {
+          "item": "Galeclaw Poultry",
+          "min": 3,
+          "max": 8,
+          "chance": 50
+        },
+        {
+          "item": "Medium Pal Soul",
+          "min": 3,
+          "max": 5,
+          "chance": 50
+        },
+        {
+          "item": "Mushroom",
+          "min": 3,
+          "max": 10,
+          "chance": 50
+        },
+        {
+          "item": "Rushoar Pork",
+          "min": 3,
+          "max": 8,
+          "chance": 50
+        },
+        {
+          "item": "Small Pal Soul",
+          "min": 5,
+          "max": 7,
+          "chance": 50
+        }
+      ]
+    },
+    {
+      "id": "volcano",
+      "name": "Blazing Cavern",
+      "region": "Mount Obsidian",
+      "boss": "Brothers of the Eternal Pyre Tower",
+      "mode": "normal",
+      "minutes": 45,
+      "firepower": 144000,
+      "element": "Fire",
+      "count": 20,
+      "rewards": [
+        {
+          "item": "Ancient Civilization Parts",
+          "min": 3,
+          "max": 4,
+          "chance": 100
+        },
+        {
+          "item": "Ancient Pal Manuscript",
+          "min": 10,
+          "max": 13,
+          "chance": 100
+        },
+        {
+          "item": "Cavern Mushroom",
+          "min": 4,
+          "max": 8,
+          "chance": 100
+        },
+        {
+          "item": "Hyper Sphere",
+          "min": 4,
+          "max": 8,
+          "chance": 100
+        },
+        {
+          "item": "Ore",
+          "min": 30,
+          "max": 50,
+          "chance": 100
+        },
+        {
+          "item": "Sulfur",
+          "min": 20,
+          "max": 40,
+          "chance": 100
+        },
+        {
+          "item": "Bellanoir Libero's Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 50
+        },
+        {
+          "item": "Bellanoir's Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 50
+        },
+        {
+          "item": "Caprity Meat",
+          "min": 3,
+          "max": 8,
+          "chance": 50
+        },
+        {
+          "item": "Large Pal Soul",
+          "min": 3,
+          "max": 5,
+          "chance": 50
+        },
+        {
+          "item": "Medium Pal Soul",
+          "min": 5,
+          "max": 7,
+          "chance": 50
+        },
+        {
+          "item": "Raw Kelpsea",
+          "min": 3,
+          "max": 8,
+          "chance": 50
+        }
+      ]
+    },
+    {
+      "id": "desert",
+      "name": "Hidden Sanctum of the Desert",
+      "region": "Dessicated Desert",
+      "boss": "PIDF Tower",
+      "mode": "normal",
+      "minutes": 45,
+      "firepower": 209000,
+      "element": "Ground",
+      "count": 20,
+      "rewards": [
+        {
+          "item": "Ancient Civilization Parts",
+          "min": 4,
+          "max": 5,
+          "chance": 100
+        },
+        {
+          "item": "Ancient Pal Manuscript",
+          "min": 13,
+          "max": 15,
+          "chance": 100
+        },
+        {
+          "item": "Bellanoir Libero's Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 100
+        },
+        {
+          "item": "Cavern Mushroom",
+          "min": 4,
+          "max": 8,
+          "chance": 100
+        },
+        {
+          "item": "Coal",
+          "min": 20,
+          "max": 40,
+          "chance": 100
+        },
+        {
+          "item": "Hyper Sphere",
+          "min": 5,
+          "max": 10,
+          "chance": 100
+        },
+        {
+          "item": "Ore",
+          "min": 30,
+          "max": 50,
+          "chance": 100
+        },
+        {
+          "item": "Ultra Sphere",
+          "min": 4,
+          "max": 8,
+          "chance": 100
+        },
+        {
+          "item": "Eikthyrdeer Venison",
+          "min": 3,
+          "max": 8,
+          "chance": 50
+        },
+        {
+          "item": "Large Pal Soul",
+          "min": 3,
+          "max": 5,
+          "chance": 50
+        },
+        {
+          "item": "Medium Pal Soul",
+          "min": 5,
+          "max": 7,
+          "chance": 50
+        },
+        {
+          "item": "Raw Dumud",
+          "min": 3,
+          "max": 8,
+          "chance": 50
+        }
+      ]
+    },
+    {
+      "id": "snow",
+      "name": "Astral Frost Cavern",
+      "region": "Astral Mountains",
+      "boss": "PAL Genetic Research Unit Tower",
+      "mode": "normal",
+      "minutes": 60,
+      "firepower": 286000,
+      "element": "Ice",
+      "count": 20,
+      "rewards": [
+        {
+          "item": "Ancient Civilization Core",
+          "min": 1,
+          "max": 1,
+          "chance": 100
+        },
+        {
+          "item": "Ancient Civilization Parts",
+          "min": 5,
+          "max": 6,
+          "chance": 100
+        },
+        {
+          "item": "Ancient Pal Manuscript",
+          "min": 15,
+          "max": 17,
+          "chance": 100
+        },
+        {
+          "item": "Large Pal Soul",
+          "min": 5,
+          "max": 7,
+          "chance": 100
+        },
+        {
+          "item": "Legendary Sphere",
+          "min": 4,
+          "max": 8,
+          "chance": 100
+        },
+        {
+          "item": "Ore",
+          "min": 40,
+          "max": 60,
+          "chance": 100
+        },
+        {
+          "item": "Pure Quartz",
+          "min": 20,
+          "max": 40,
+          "chance": 100
+        },
+        {
+          "item": "Ultra Sphere",
+          "min": 5,
+          "max": 10,
+          "chance": 100
+        },
+        {
+          "item": "Bellanoir Libero's Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 50
+        },
+        {
+          "item": "Blazamut Ryu Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 50
+        },
+        {
+          "item": "Mammorest Meat",
+          "min": 3,
+          "max": 6,
+          "chance": 50
+        },
+        {
+          "item": "Reindrix Venison",
+          "min": 3,
+          "max": 6,
+          "chance": 50
+        }
+      ]
+    },
+    {
+      "id": "sakura",
+      "name": "Celestial Sakura Cavern",
+      "region": "Sakurajima",
+      "boss": "Moonflower Tower",
+      "mode": "normal",
+      "minutes": 60,
+      "firepower": 375000,
+      "element": "Water",
+      "count": 20,
+      "rewards": [
+        {
+          "item": "Ancient Civilization Core",
+          "min": 1,
+          "max": 2,
+          "chance": 100
+        },
+        {
+          "item": "Ancient Civilization Parts",
+          "min": 6,
+          "max": 7,
+          "chance": 100
+        },
+        {
+          "item": "Ancient Pal Manuscript",
+          "min": 17,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Crude Oil",
+          "min": 15,
+          "max": 30,
+          "chance": 100
+        },
+        {
+          "item": "Legendary Sphere",
+          "min": 5,
+          "max": 10,
+          "chance": 100
+        },
+        {
+          "item": "Ore",
+          "min": 50,
+          "max": 80,
+          "chance": 100
+        },
+        {
+          "item": "Ultimate Sphere",
+          "min": 4,
+          "max": 8,
+          "chance": 100
+        },
+        {
+          "item": "Broncherry Meat",
+          "min": 3,
+          "max": 7,
+          "chance": 50
+        },
+        {
+          "item": "Giant Pal Soul",
+          "min": 3,
+          "max": 6,
+          "chance": 50
+        },
+        {
+          "item": "Large Pal Soul",
+          "min": 5,
+          "max": 7,
+          "chance": 50
+        },
+        {
+          "item": "Mozzarina Meat",
+          "min": 3,
+          "max": 7,
+          "chance": 50
+        },
+        {
+          "item": "Blazamut Ryu Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 33.3
+        },
+        {
+          "item": "Hartalis Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 33.3
+        },
+        {
+          "item": "Xenolord Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 33.3
+        }
+      ]
+    },
+    {
+      "id": "feybreak",
+      "name": "Dark Cave of Feybreak",
+      "region": "Feybreak",
+      "boss": "Feybreak Tower",
+      "mode": "normal",
+      "minutes": 60,
+      "firepower": 476000,
+      "element": "Dark",
+      "count": 20,
+      "rewards": [
+        {
+          "item": "Ancient Civilization Core",
+          "min": 2,
+          "max": 3,
+          "chance": 100
+        },
+        {
+          "item": "Ancient Civilization Parts",
+          "min": 7,
+          "max": 8,
+          "chance": 100
+        },
+        {
+          "item": "Ancient Pal Manuscript",
+          "min": 20,
+          "max": 22,
+          "chance": 100
+        },
+        {
+          "item": "Chromite",
+          "min": 30,
+          "max": 50,
+          "chance": 100
+        },
+        {
+          "item": "Crude Oil",
+          "min": 15,
+          "max": 30,
+          "chance": 100
+        },
+        {
+          "item": "Exotic Sphere",
+          "min": 4,
+          "max": 8,
+          "chance": 100
+        },
+        {
+          "item": "Giant Pal Soul",
+          "min": 4,
+          "max": 8,
+          "chance": 100
+        },
+        {
+          "item": "Ultimate Sphere",
+          "min": 5,
+          "max": 10,
+          "chance": 100
+        },
+        {
+          "item": "Broncherry Meat",
+          "min": 3,
+          "max": 7,
+          "chance": 50
+        },
+        {
+          "item": "Mammorest Meat",
+          "min": 3,
+          "max": 7,
+          "chance": 50
+        },
+        {
+          "item": "Blazamut Ryu Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 33.3
+        },
+        {
+          "item": "Hartalis Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 33.3
+        },
+        {
+          "item": "Xenolord Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 33.3
+        }
+      ]
+    },
+    {
+      "id": "sunreach",
+      "name": "Sunreach Isle",
+      "region": "Sunreach",
+      "boss": "Azure Covenant Tower",
+      "mode": "normal",
+      "minutes": 60,
+      "firepower": 589000,
+      "element": "Dragon",
+      "count": 20,
+      "rewards": [
+        {
+          "item": "Ancient Civilization Core",
+          "min": 3,
+          "max": 4,
+          "chance": 100
+        },
+        {
+          "item": "Ancient Civilization Parts",
+          "min": 8,
+          "max": 9,
+          "chance": 100
+        },
+        {
+          "item": "Ancient Pal Manuscript",
+          "min": 23,
+          "max": 25,
+          "chance": 100
+        },
+        {
+          "item": "Coralum Ore",
+          "min": 30,
+          "max": 50,
+          "chance": 100
+        },
+        {
+          "item": "Giant Pal Soul",
+          "min": 4,
+          "max": 8,
+          "chance": 100
+        },
+        {
+          "item": "Sol Sphere",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Soralite",
+          "min": 30,
+          "max": 50,
+          "chance": 100
+        },
+        {
+          "item": "Broncherry Meat",
+          "min": 3,
+          "max": 7,
+          "chance": 50
+        },
+        {
+          "item": "Mammorest Meat",
+          "min": 3,
+          "max": 7,
+          "chance": 50
+        },
+        {
+          "item": "Blazamut Ryu Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 33.3
+        },
+        {
+          "item": "Hartalis Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 33.3
+        },
+        {
+          "item": "Xenolord Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 33.3
+        }
+      ]
+    },
+    {
+      "id": "worldtree",
+      "name": "World Tree Subterrenean City Ruins",
+      "region": "World Tree",
+      "boss": "World Tree story boss",
+      "mode": "normal",
+      "minutes": 60,
+      "firepower": 851000,
+      "element": null,
+      "count": 0,
+      "rewards": [
+        {
+          "item": "Ancient Civilization Core",
+          "min": 3,
+          "max": 5,
+          "chance": 100
+        },
+        {
+          "item": "Ancient Civilization Parts",
+          "min": 8,
+          "max": 9,
+          "chance": 100
+        },
+        {
+          "item": "Ancient Sphere",
+          "min": 5,
+          "max": 10,
+          "chance": 100
+        },
+        {
+          "item": "Giant Pal Soul",
+          "min": 8,
+          "max": 12,
+          "chance": 100
+        },
+        {
+          "item": "Mammorest Meat",
+          "min": 3,
+          "max": 7,
+          "chance": 100
+        },
+        {
+          "item": "Paloxite",
+          "min": 15,
+          "max": 30,
+          "chance": 100
+        },
+        {
+          "item": "World Tree Holy Water",
+          "min": 12,
+          "max": 16,
+          "chance": 100
+        },
+        {
+          "item": "Blazamut Ryu Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 33.3
+        },
+        {
+          "item": "Hartalis Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 33.3
+        },
+        {
+          "item": "Xenolord Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 33.3
+        },
+        {
+          "item": "Neutral Radiant Gem",
+          "min": 1,
+          "max": 3,
+          "chance": null
+        },
+        {
+          "item": "Fire Radiant Gem",
+          "min": 1,
+          "max": 3,
+          "chance": null
+        },
+        {
+          "item": "Water Radiant Gem",
+          "min": 1,
+          "max": 3,
+          "chance": null
+        },
+        {
+          "item": "Grass Radiant Gem",
+          "min": 1,
+          "max": 3,
+          "chance": null
+        },
+        {
+          "item": "Electric Radiant Gem",
+          "min": 1,
+          "max": 3,
+          "chance": null
+        },
+        {
+          "item": "Ground Radiant Gem",
+          "min": 1,
+          "max": 3,
+          "chance": null
+        },
+        {
+          "item": "Ice Radiant Gem",
+          "min": 1,
+          "max": 3,
+          "chance": null
+        },
+        {
+          "item": "Dragon Radiant Gem",
+          "min": 1,
+          "max": 3,
+          "chance": null
+        },
+        {
+          "item": "Dark Radiant Gem",
+          "min": 1,
+          "max": 3,
+          "chance": null
+        },
+        {
+          "item": "Decayed Ancient Relic",
+          "min": 1,
+          "max": 3,
+          "chance": null
+        },
+        {
+          "item": "Dormant Ancient Relic",
+          "min": 1,
+          "max": 3,
+          "chance": null
+        },
+        {
+          "item": "Gorgeous Ancient Relic",
+          "min": 1,
+          "max": 3,
+          "chance": null
+        },
+        {
+          "item": "Glowing Ancient Relic",
+          "min": 1,
+          "max": 3,
+          "chance": null
+        },
+        {
+          "item": "Glistening Ancient Relic",
+          "min": 1,
+          "max": 3,
+          "chance": null
+        }
+      ]
+    },
+    {
+      "id": "grass-hard",
+      "name": "Rayne Syndicate Smuggling Warehouse",
+      "region": "Windswept Hills",
+      "boss": "Rayne Syndicate Tower",
+      "mode": "hard",
+      "minutes": 120,
+      "firepower": 1600000,
+      "element": "Neutral",
+      "count": 20,
+      "rewards": [
+        {
+          "item": "Ancient Pal Manuscript",
+          "min": 25,
+          "max": 30,
+          "chance": 100
+        },
+        {
+          "item": "Aquatic Pal Fluids",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Bellanoir's Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 100
+        },
+        {
+          "item": "Chikipi Poultry",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Kinship Peach",
+          "min": 1,
+          "max": 1,
+          "chance": 100
+        },
+        {
+          "item": "Lamball Mutton",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Leather",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Ore",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Sol Sphere",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": "forest-hard",
+      "name": "Free Pal Alliance Illicit Trading Post",
+      "region": "Bamboo Groves",
+      "boss": "Free Pal Alliance Tower",
+      "mode": "hard",
+      "minutes": 120,
+      "firepower": 1600000,
+      "element": "Grass",
+      "count": 20,
+      "rewards": [
+        {
+          "item": "Ancient Pal Manuscript",
+          "min": 25,
+          "max": 30,
+          "chance": 100
+        },
+        {
+          "item": "Bellanoir Libero's Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 100
+        },
+        {
+          "item": "Cavern Mushroom",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Coal",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Eikthyrdeer Venison",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Kinship Peach",
+          "min": 1,
+          "max": 3,
+          "chance": 100
+        },
+        {
+          "item": "Mozzarina Meat",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Mushroom",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Sol Sphere",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": "volcano-hard",
+      "name": "Eternal Pyre's Forbidden Market",
+      "region": "Mount Obsidian",
+      "boss": "Brothers of the Eternal Pyre Tower",
+      "mode": "hard",
+      "minutes": 120,
+      "firepower": 1600000,
+      "element": "Fire",
+      "count": 20,
+      "rewards": [
+        {
+          "item": "Ancient Pal Manuscript",
+          "min": 25,
+          "max": 30,
+          "chance": 100
+        },
+        {
+          "item": "Ancient Sphere",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Flame Organ",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Kinship Peach",
+          "min": 1,
+          "max": 1,
+          "chance": 100
+        },
+        {
+          "item": "Leather",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Raw Kelpsea",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Rushoar Pork",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Sulfur",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Xenolord Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": "desert-hard",
+      "name": "PIDF Illegal Factory",
+      "region": "Dessicated Desert",
+      "boss": "PIDF Tower",
+      "mode": "hard",
+      "minutes": 120,
+      "firepower": 1600000,
+      "element": "Ground",
+      "count": 20,
+      "rewards": [
+        {
+          "item": "Ancient Pal Manuscript",
+          "min": 25,
+          "max": 30,
+          "chance": 100
+        },
+        {
+          "item": "Ancient Sphere",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Blazamut Ryu Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 100
+        },
+        {
+          "item": "Coal",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Electric Organ",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Galeclaw Poultry",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "High Quality Pal Oil",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Kinship Peach",
+          "min": 1,
+          "max": 1,
+          "chance": 100
+        },
+        {
+          "item": "Raw Dumud",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": "snow-hard",
+      "name": "PAL Genetic Research Laboratory",
+      "region": "Astral Mountains",
+      "boss": "PAL Genetic Research Unit Tower",
+      "mode": "hard",
+      "minutes": 120,
+      "firepower": 1600000,
+      "element": "Ice",
+      "count": 20,
+      "rewards": [
+        {
+          "item": "Ancient Pal Manuscript",
+          "min": 25,
+          "max": 30,
+          "chance": 100
+        },
+        {
+          "item": "Ancient Sphere",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Diamond",
+          "min": 6,
+          "max": 12,
+          "chance": 100
+        },
+        {
+          "item": "Ice Organ",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Kinship Peach",
+          "min": 1,
+          "max": 1,
+          "chance": 100
+        },
+        {
+          "item": "Munchill Meat",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Pure Quartz",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Reindrix Venison",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Xenolord Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": "sakura-hard",
+      "name": "Moonflower's Secret Hideout",
+      "region": "Sakurajima",
+      "boss": "Moonflower Tower",
+      "mode": "hard",
+      "minutes": 120,
+      "firepower": 1600000,
+      "element": "Water",
+      "count": 20,
+      "rewards": [
+        {
+          "item": "Ancient Pal Manuscript",
+          "min": 25,
+          "max": 30,
+          "chance": 100
+        },
+        {
+          "item": "Ancient Sphere",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Blazamut Ryu Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 100
+        },
+        {
+          "item": "Broncherry Meat",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Caprity Meat",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Crude Oil",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Giant Pal Soul",
+          "min": 5,
+          "max": 10,
+          "chance": 100
+        },
+        {
+          "item": "Kinship Peach",
+          "min": 1,
+          "max": 1,
+          "chance": 100
+        },
+        {
+          "item": "Large Pal Soul",
+          "min": 7,
+          "max": 11,
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": "feybreak-hard",
+      "name": "Ancient Feybreak Ruins",
+      "region": "Feybreak",
+      "boss": "Feybreak Tower",
+      "mode": "hard",
+      "minutes": 120,
+      "firepower": 1600000,
+      "element": "Dark",
+      "count": 20,
+      "rewards": [
+        {
+          "item": "Ancient Pal Manuscript",
+          "min": 25,
+          "max": 30,
+          "chance": 100
+        },
+        {
+          "item": "Ancient Sphere",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Caprity Meat",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Chromite",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Gloopie Tentacle",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Hartalis Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 100
+        },
+        {
+          "item": "Hexolite Quartz",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Kinship Peach",
+          "min": 1,
+          "max": 1,
+          "chance": 100
+        },
+        {
+          "item": "Venom Gland",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": "sunreach-hard",
+      "name": "Sunreach Dragon Husk",
+      "region": "Sunreach",
+      "boss": "Azure Covenant Tower",
+      "mode": "hard",
+      "minutes": 120,
+      "firepower": 1600000,
+      "element": "Dragon",
+      "count": 20,
+      "rewards": [
+        {
+          "item": "Ancient Pal Manuscript",
+          "min": 25,
+          "max": 30,
+          "chance": 100
+        },
+        {
+          "item": "Ancient Sphere",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Coralum Ore",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Electric Organ",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Hartalis Slab Fragment",
+          "min": 1,
+          "max": 2,
+          "chance": 100
+        },
+        {
+          "item": "Jelliette Bell Flesh",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Jellroy Bell Flesh",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        },
+        {
+          "item": "Kinship Peach",
+          "min": 1,
+          "max": 1,
+          "chance": 100
+        },
+        {
+          "item": "Soralite",
+          "min": 10,
+          "max": 20,
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": "worldtree-hard",
+      "name": "The World Tree's Forbidden Area",
+      "region": "World Tree",
+      "boss": "World Tree story boss",
+      "mode": "hard",
+      "minutes": 120,
+      "firepower": 2100000,
+      "element": null,
+      "count": 0,
+      "rewards": [
+        {
+          "item": "Dog Coin",
+          "min": 1,
+          "max": 10,
+          "chance": 100
+        },
+        {
+          "item": "World Tree Holy Water",
+          "min": 32,
+          "max": 38,
+          "chance": 100
+        },
+        {
+          "item": "Ancient Civilization Core",
+          "min": 6,
+          "max": 9,
+          "chance": 50
+        },
+        {
+          "item": "Ancient Civilization Parts",
+          "min": 9,
+          "max": 11,
+          "chance": 50
+        },
+        {
+          "item": "Neutral Radiant Gem",
+          "min": 2,
+          "max": 5,
+          "chance": null
+        },
+        {
+          "item": "Fire Radiant Gem",
+          "min": 2,
+          "max": 5,
+          "chance": null
+        },
+        {
+          "item": "Water Radiant Gem",
+          "min": 2,
+          "max": 5,
+          "chance": null
+        },
+        {
+          "item": "Grass Radiant Gem",
+          "min": 2,
+          "max": 5,
+          "chance": null
+        },
+        {
+          "item": "Electric Radiant Gem",
+          "min": 2,
+          "max": 5,
+          "chance": null
+        },
+        {
+          "item": "Ground Radiant Gem",
+          "min": 2,
+          "max": 5,
+          "chance": null
+        },
+        {
+          "item": "Ice Radiant Gem",
+          "min": 2,
+          "max": 5,
+          "chance": null
+        },
+        {
+          "item": "Dragon Radiant Gem",
+          "min": 2,
+          "max": 5,
+          "chance": null
+        },
+        {
+          "item": "Dark Radiant Gem",
+          "min": 2,
+          "max": 5,
+          "chance": null
+        },
+        {
+          "item": "Gorgeous Ancient Relic",
+          "min": 2,
+          "max": 5,
+          "chance": null
+        },
+        {
+          "item": "Glowing Ancient Relic",
+          "min": 2,
+          "max": 5,
+          "chance": null
+        },
+        {
+          "item": "Glistening Ancient Relic",
+          "min": 2,
+          "max": 5,
+          "chance": null
+        }
+      ]
+    }
+  ]
+}
