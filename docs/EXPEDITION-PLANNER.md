@@ -38,3 +38,10 @@ research effects, maximum reward caps or probability simulations in Phase 1.
    reserved/sole trait carriers by default.
 3. Multiple stations and unique allocation across planned squads.
 4. Army builder, resource efficiency, integration and signed release.
+
+## Phase 2 — firepower estimates
+- Formula reference: https://paldb.cc/en/Firepower; baseline growth constants: https://palcodex.com/stat-calculator; enhancement caveats: https://palworld.wiki.gg/wiki/Pal_Stats. Sources are fan references, not an in-game validation.
+- Use passive-free baseline stats, 5% stat increase per condensation star, and square rank multiplier; Alpha HP is approximated by a 20% increase to species HP coefficient. Actual alpha coefficients and rounding may differ. Soul, Trust, Awakening fields are not read; no claim of exactness or lower bound.
+- Manual in-game individual expedition power overrides estimates for the current mounted view/session, survives tab toggles, and is cleared when save source changes or leaving Expedition Planner. Known stat fingerprint changes invalidate observations; unseen upgrades require manual recheck.
+- Test scope, known and unknown species, filter/paging, exact instance links, one observed value, known rank/level changes, and switching save source. Compare baseline values against unenhanced Pals in-game before treating estimates as calibrated.
+- Roster totals include all scoped stock, including base and party. No deployability, allocation, exact native enhancements, or reward estimates yet.
