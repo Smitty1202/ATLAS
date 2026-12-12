@@ -4,14 +4,15 @@ import {buildSpeciesRoleSummary} from "../views/pal-intelligence/species-roles";
 import {buildCondensationSummary} from "../views/pal-intelligence/condensation";
 import {baselineStats,expeditionPower,expeditionElements} from "./expedition-firepower";
 import type {CommitmentReport} from "./collection-commitments";
+import {allocateCollectionReserves,validReserveTargets,type ReserveTarget,type ReserveAllocation} from "./collection-reserves";
 
 export type CollectionRole="collection"|"combat"|"worker"|"breeding"|"expedition"|"deployed"|"protected";
 export type CollectionStatus="keep"|"review"|"duplicate"|"unverified";
 export interface CollectionRow {id:string;pal:OwnedPal;name:string;roles:CollectionRole[];status:CollectionStatus;reasons:string[];power:number|null;}
-export interface CollectionAudit {owner:string;rows:CollectionRow[];speciesCount:number;locations:Partial<Record<ContainerKind,number>>;palboxHumans:number;unknownOwnerCount:number;warnings:string[];reviewBlocked:boolean;}
+export interface CollectionAudit {owner:string;rows:CollectionRow[];speciesCount:number;locations:Partial<Record<ContainerKind,number>>;palboxHumans:number;unknownOwnerCount:number;warnings:string[];reviewBlocked:boolean;reserveAllocations:ReserveAllocation[];}
 export const COLLECTION_ROLES:CollectionRole[]=["collection","combat","worker","breeding","expedition","deployed","protected"];
 export const COLLECTION_STATUSES:CollectionStatus[]=["keep","review","duplicate","unverified"];
-export interface CollectionOptions {expeditionReserve:number;reserved:ReadonlySet<string>;commitments?:CommitmentReport;}
+export interface CollectionOptions {expeditionReserve:number;reserved:ReadonlySet<string>;commitments?:CommitmentReport;reserveTargets?:readonly ReserveTarget[];}
 const idOf=(p:OwnedPal)=>hexGuid(p.instance_id);
 const own=(p:OwnedPal,owner:string)=>!!p.owner_player_uid&&hexGuid(p.owner_player_uid)===owner;
 const ivValid=(p:OwnedPal)=>[p.ivs.hp,p.ivs.attack,p.ivs.defense].every(n=>Number.isInteger(n)&&n>=0&&n<=100);
@@ -22,6 +23,7 @@ export function validCollectionReserve(n:number):boolean{return Number.isInteger
  */
 export function auditCollection(save:SaveSummary,owner:string,species:readonly SpeciesEntry[],passives:readonly PassiveEntry[],options:CollectionOptions):CollectionAudit{
  if(!save.players.some(p=>p.uid===owner)||!validCollectionReserve(options.expeditionReserve))throw Error("Select a valid owner and expedition reserve (0–100).");
+ if(!validReserveTargets(options.reserveTargets??[],species))throw Error("Invalid explicit reserve targets.");
  const bySpecies=new Map(species.map(s=>[s.id,s])),catalog=new Map(passives.map(p=>[p.id,p]));
  const unique=new Map<string,OwnedPal>(),conflicts=new Set<string>();
  for(const p of save.pals){const id=idOf(p),previous=unique.get(id);if(previous){if(JSON.stringify(previous)!==JSON.stringify(p))conflicts.add(id);}else unique.set(id,p);}
@@ -62,7 +64,11 @@ export function auditCollection(save:SaveSummary,owner:string,species:readonly S
  }
  // Independent configurable reserve of strongest known Palbox candidates,
  // including role-overlap. This is a count target, not a squad or quota solver.
- const reserve=rows.filter(r=>r.pal.container_kind==="Palbox"&&r.status!=="unverified"&&r.power!==null&&!options.reserved.has(r.id)&&!options.commitments?.byId.has(r.id))
+ const available=rows.filter(r=>r.pal.container_kind==="Palbox"&&r.status!=="unverified"&&r.power!==null&&!options.reserved.has(r.id)&&!options.commitments?.byId.has(r.id));
+ const explicit=allocateCollectionReserves(available,options.reserveTargets??[],species);
+ const rowById=new Map(rows.map(r=>[r.id,r]));
+ for(const allocation of explicit.allocations)for(const id of allocation.ids){const r=rowById.get(id)!;mark(r,"expedition","Explicit "+allocation.target.kind+" reserve: "+(bySpecies.get(allocation.target.value)?.name??allocation.target.value)+" ("+allocation.target.count+" requested). Not an assignment.");}
+ const reserve=available.filter(r=>!explicit.used.has(r.id))
   .sort((a,b)=>b.power!-a.power!||a.id.localeCompare(b.id)).slice(0,options.expeditionReserve);
  for(const r of reserve){const elements=expeditionElements(bySpecies.get(r.pal.character_id)?.elements??[]);mark(r,"expedition","Top baseline Palbox reserve ("+options.expeditionReserve+" requested); "+elements.join(" / ")+". Not an active assignment.");}
  for(const group of groups.values()){
@@ -85,7 +91,7 @@ export function auditCollection(save:SaveSummary,owner:string,species:readonly S
    else{r.status="review";r.reasons.push("Review manually; not included in the duplicate budget.");}
   }
  }
- return {owner,rows,speciesCount:groups.size,locations,palboxHumans:owned.filter(p=>p.is_human&&p.container_kind==="Palbox").length,unknownOwnerCount:[...unique.values()].filter(p=>!p.owner_player_uid).length,warnings,reviewBlocked};
+ return {owner,rows,speciesCount:groups.size,locations,palboxHumans:owned.filter(p=>p.is_human&&p.container_kind==="Palbox").length,unknownOwnerCount:[...unique.values()].filter(p=>!p.owner_player_uid).length,warnings,reviewBlocked,reserveAllocations:explicit.allocations};
 }
 export function filterCollection(rows:readonly CollectionRow[],query:string,status:CollectionStatus|"all",role:CollectionRole|"all",location:ContainerKind|"all",traitNames:ReadonlyMap<string,string>):CollectionRow[]{
  const needle=query.trim().toLowerCase();
