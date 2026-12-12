@@ -7,6 +7,7 @@ import Solver from "./views/Solver";
 import BasePlanner from "./views/BasePlanner";
 import PassiveLibrary from "./views/PassiveLibrary";
 import ExpeditionPlanner from "./views/ExpeditionPlanner";
+import CollectionManager from "./views/CollectionManager";
 import Paldex from "./views/Paldex";
 import IvLab from "./views/IvLab";
 import MapView from "./views/map/MapView";
@@ -57,6 +58,8 @@ function NavIcon({ view }: { view: View }) {
     );
   if (view === "passivelibrary")
     return <svg {...common}><path d="M4 4h4v16H4zm6 0h4v16h-4zm6 1 3-1 4 15-3 1z"/></svg>;
+  if (view === "collection")
+    return <svg {...common}><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10m6-10v10M9 4v6m6-6v6"/></svg>;
   if (view === "expeditions")
     return <svg {...common}><circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4 4-2Z"/></svg>;
   if (view === "baseplanner")
@@ -119,6 +122,7 @@ const NAV: { id: View; label: string; hint: string }[] = [
   { id: "save", label: "Save Inspector", hint: "Roster" },
   { id: "progress", label: "Progress", hint: "Dashboard" },
   { id: "intel", label: "Pal Intelligence", hint: "Inventory" },
+  { id: "collection", label: "Collection Manager", hint: "Palbox cleanup" },
   { id: "passivelibrary", label: "Passive Library", hint: "Trait collection" },
   { id: "solver", label: "Solver", hint: "Breeding plans" },
   { id: "baseplanner", label: "Base Planner", hint: "Empire management" },
@@ -1251,6 +1255,7 @@ function Shell() {
             {view === "save" && <SaveInspector />}
             {view === "progress" && <Progress />}
             {view === "intel" && <PalIntelligence />}
+            {view === "collection" && <CollectionManager />}
             {view === "solver" && <Solver />}
             {view === "baseplanner" && <BasePlanner />}
             {view === "expeditions" && <ExpeditionPlanner />}
