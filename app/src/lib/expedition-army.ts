@@ -20,7 +20,7 @@ export function armyMaterialPool(peers:readonly FirepowerRow[],recipientId:strin
  if(!recipient||!recipient.pal.owner_player_uid)return [];
  const owner=hexGuid(recipient.pal.owner_player_uid);
  const same=unique.filter(r=>r.pal.character_id===recipient.pal.character_id&&r.pal.owner_player_uid&&hexGuid(r.pal.owner_player_uid)===owner);
- const reasons=new Map(same.filter(r=>protectedIds.has(r.id)||r.id===recipientId||!allowed.has(r.id)||r.pal.rank!==0||isAlpha(r.pal)||r.pal.container_kind!=="Palbox"||r.source==="observed"||r.estimate===null).map(r=>[r.id,["Excluded from expedition materials."]]));
+ const reasons=new Map(same.filter(r=>protectedIds.has(r.id)||r.id===recipientId||!allowed.has(r.id)||r.pal.rank!==0||isAlpha(r.pal)||r.pal.container_kind!=="Palbox"||r.source==="observed"||r.staleObservation||r.estimate===null).map(r=>[r.id,["Excluded from expedition materials."]]));
  const summary=buildCondensationSummary(same.map(r=>r.pal),catalog,reasons);
  const safe=new Set(summary.safe.map(r=>hexGuid(r.pal.instance_id)));
  const possible=same.filter(r=>safe.has(r.id)&&!reasons.has(r.id));
@@ -37,7 +37,7 @@ export function planArmyUpgrade(recipient:FirepowerRow,species:SpeciesEntry,targ
  const currentBaseline=expeditionPower(base,recipient.pal.rank),futureBaseline=expeditionPower(future,targetRank);
  if(currentBaseline===null||futureBaseline===null)return null;
  const owner=hexGuid(recipient.pal.owner_player_uid);
- const materials=[...new Map(pool.filter(r=>r.id!==recipient.id&&r.pal.character_id===species.id&&r.pal.owner_player_uid&&hexGuid(r.pal.owner_player_uid)===owner&&r.pal.rank===0&&!isAlpha(r.pal)&&r.pal.container_kind==="Palbox"&&!r.pal.is_human&&r.source!=="observed"&&r.estimate!==null&&Number.isSafeInteger(r.estimate)&&r.estimate>=0).map(r=>[r.id,r])).values()].sort((a,b)=>a.estimate!-b.estimate!||a.id.localeCompare(b.id)).slice(0,copies);
+ const materials=[...new Map(pool.filter(r=>r.id!==recipient.id&&r.pal.character_id===species.id&&r.pal.owner_player_uid&&hexGuid(r.pal.owner_player_uid)===owner&&r.pal.rank===0&&!isAlpha(r.pal)&&r.pal.container_kind==="Palbox"&&!r.pal.is_human&&r.source!=="observed"&&!r.staleObservation&&r.estimate!==null&&Number.isSafeInteger(r.estimate)&&r.estimate>=0).map(r=>[r.id,r])).values()].sort((a,b)=>a.estimate!-b.estimate!||a.id.localeCompare(b.id)).slice(0,copies);
  const materialBaseline=materials.reduce((n,r)=>n+r.estimate!,0),grossGain=futureBaseline-currentBaseline;
  return {recipient,targetRank,copies,materials,missing:copies-materials.length,currentBaseline,futureBaseline,grossGain,materialBaseline,netOwnedGain:grossGain-materialBaseline};
 }

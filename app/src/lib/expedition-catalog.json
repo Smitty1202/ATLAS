@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "referenceVersion": "1.0.8 reference snapshot",
+  "referenceVersion": "1.0.8 reference snapshot (headcount correction)",
   "checked": "2026-12-11",
   "routes": [
     {
@@ -705,12 +705,12 @@
       "id": "worldtree",
       "name": "World Tree Subterrenean City Ruins",
       "region": "World Tree",
-      "boss": "World Tree story boss",
+      "boss": "World Tree Tower (Zenara & Astralym)",
       "mode": "normal",
       "minutes": 60,
       "firepower": 851000,
       "element": null,
-      "count": 0,
+      "count": 20,
       "rewards": [
         {
           "item": "Ancient Civilization Core",
@@ -1398,12 +1398,12 @@
       "id": "worldtree-hard",
       "name": "The World Tree's Forbidden Area",
       "region": "World Tree",
-      "boss": "World Tree story boss",
+      "boss": "World Tree Tower (Zenara & Astralym)",
       "mode": "hard",
       "minutes": 120,
       "firepower": 2100000,
       "element": null,
-      "count": 0,
+      "count": 20,
       "rewards": [
         {
           "item": "Dog Coin",

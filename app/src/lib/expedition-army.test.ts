@@ -42,3 +42,9 @@ test("multiple negative or unknown traits and equipped moves are not lost togeth
  const pool=armyMaterialPool(rows,id(1),new Set(rows.map(r=>r.id)),catalog,new Set());
  expect(pool.some(r=>r.id===id(5))).toBe(true);expect(pool.filter(r=>[id(3),id(4)].includes(r.id))).toHaveLength(0);
 });
+
+test("stale observed values remain excluded from material budgets",()=>{
+ const rows=roster([pal(1,{rank:2,level:60}),pal(2)]),target=rows.find(r=>r.id===hexGuid(pal(1).instance_id))!,material=rows.find(r=>r.id===hexGuid(pal(2).instance_id))!;
+ const project=planArmyUpgrade(target,entry,4,[{...material,staleObservation:true}])!;
+ expect(project.materials).toHaveLength(0);expect(project.missing).toBe(36);
+});

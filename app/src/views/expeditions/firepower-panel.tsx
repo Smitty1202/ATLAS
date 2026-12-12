@@ -27,9 +27,7 @@ export default function FirepowerPanel({mode,routeId,openStations}:{mode:"librar
  const [input,setInput]=useState("");
  const [inputError,setInputError]=useState("");
  useEffect(()=>{let live=true;setError("");invoke<SpeciesEntry[]>("paldex_species").then(x=>{if(live)setSpecies(x);}).catch(e=>{if(live)setError(String(e));});return()=>{live=false;};},[retry]);
- // World changes clear all manual observations rather than leaking a value to
- // another source. Scope changes do not alter exact instance observations.
- useEffect(()=>{setObserved({});setHeld([]);setDrafts([newStation("1",routeId,"Station 1")]);setStrategy("priority");setSelected("");setInput("");setInputError("");},[saveDir]);
+ // Parent is keyed by saveDir so a new source resets all local state before rendering.
  const roster=useMemo(()=>buildFirepowerRoster(saveSummary,playerScope,species??[],observed),[saveSummary,playerScope,species,observed]);
  const rows=roster.filter(r=>(element==="all"||r.elements.includes(element))&&(location==="all"||r.pal.container_kind===location)&&[r.name,r.pal.nickname??"",r.id].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
  const maxPage=Math.max(0,Math.ceil(rows.length/40)-1),activePage=Math.min(page,maxPage);

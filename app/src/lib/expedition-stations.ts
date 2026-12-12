@@ -26,7 +26,7 @@ export function validateStation(draft:StationDraft):StationRequest|null{
 export function allocateStations(rows:readonly FirepowerRow[],requests:readonly StationRequest[],strategy:StationStrategy):StationPlan{
  if(requests.length>STATION_LIMIT||new Set(requests.map(s=>s.id)).size!==requests.length)throw Error("Invalid station list.");
  const unique=[...new Map(rows.map(r=>[r.id,r])).values()];
- const supply=(s:StationRequest)=>s.route.element&&s.route.count>0?unique.filter(r=>r.elements.includes(s.route.element!)).length/s.route.count:Infinity;
+ const supply=(s:StationRequest)=>s.route.count>0?(s.route.element?unique.filter(r=>r.elements.includes(s.route.element!)).length:unique.length)/s.route.count:Infinity;
  const ordered=requests.map((station,index)=>({station,index,scarcity:supply(station)}));
  if(strategy==="scarcity")ordered.sort((a,b)=>a.scarcity-b.scarcity||a.index-b.index);
  let remaining=unique;

@@ -9,7 +9,7 @@ test("catalog has 18 distinct routes, 211 distinct within-route reward entries a
  expect(EXPEDITIONS.flatMap(r=>r.rewards)).toHaveLength(211);
  for(const r of EXPEDITIONS){
   expect(Number.isInteger(r.firepower)&&r.firepower>0&&r.minutes>0).toBe(true);
-  expect(r.element===null?r.count===0:r.count>0&&r.count<=100).toBe(true);
+  expect(Number.isInteger(r.count)&&r.count>=0&&r.count<=100&&(r.element===null||r.count>0)).toBe(true);
   expect(new Set(r.rewards.map(x=>x.item)).size).toBe(r.rewards.length);
   for(const x of r.rewards)expect(Number.isInteger(x.min)&&Number.isInteger(x.max)&&x.min>0&&x.max>=x.min&&(x.chance===null||x.chance>0&&x.chance<=100)).toBe(true);
  }
@@ -18,6 +18,8 @@ test("catalog has 18 distinct routes, 211 distinct within-route reward entries a
 test("cross-checked early and endgame gates",()=>{
  expect(EXPEDITIONS.find(r=>r.id==="grass")?.firepower).toBe(25000);
  expect(EXPEDITIONS.find(r=>r.id==="forest")?.count).toBe(15);
+ expect(EXPEDITIONS.filter(r=>r.id.startsWith("worldtree")).every(r=>r.element===null&&r.count===20)).toBe(true);
+ expect(EXPEDITIONS.find(r=>r.id==="grass")?.count).toBe(0);
  expect(EXPEDITIONsHard()).toBe(true);
  function EXPEDITIONsHard(){return EXPEDITIONS.filter(r=>r.mode==="hard").every(r=>r.minutes===120&&r.firepower===(r.id==="worldtree-hard"?2100000:1600000));}
 });
