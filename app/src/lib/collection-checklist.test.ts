@@ -45,3 +45,20 @@ test("corrupt saved records are not overwritten",()=>{
  const mem=new Map([[CHECKLIST_KEY,"not json"]]);const storage={getItem:(k:string)=>mem.get(k)??null,setItem:(k:string,v:string)=>{mem.set(k,v);}};
  expect(()=>readChecklist("world",owner,storage)).toThrow();expect(()=>storeChecklist(make(),storage)).toThrow();expect(mem.get(CHECKLIST_KEY)).toBe("not json");
 });
+
+test("a changed or reset reserve policy blocks otherwise unchanged checklist reviews",()=>{
+ const c=make(),modified={...a,reservePolicy:JSON.stringify([20,[]])};
+ const r=reconcileChecklist(c,modified,"world",7);
+ expect(r.policyChanged).toBe(true);expect(r.blocked).toBe(4);expect(r.ready).toBe(0);
+ expect(reconcileChecklist(c,a,"world",7).policyChanged).toBe(false);
+});
+test("fresh cross-system commitment after review protects exact material without substitution",()=>{
+ const c=make(),changed=auditCollection({...save,pals,warnings:[]},owner,species,passives,{expeditionReserve:0,reserved:new Set(),commitments:{byId:new Map([[id(3),[{role:"breeding",reason:"New pinned parent"}]]]),warnings:[],blocked:false,missing:[],workforce:{slots:0,matched:0,ready:0},savedPlans:1,stationCount:0}});
+ const r=reconcileChecklist(c,changed,"world",7);
+ expect(r.items[0].status).toBe("protected");expect(r.ready).toBe(3);expect(r.items.map(i=>i.item.id)).toEqual(c.items.map(i=>i.id));
+});
+test("a failed refresh represented as incomplete audit blocks all checklist actions",()=>{
+ const c=make(),bad=audit(pals,[],["Current save refresh failed"]);
+ expect(reconcileChecklist(c,bad,"world",7).blocked).toBe(c.items.length);
+ expect(()=>createChecklist(bad,"world",7,id(1),cleanupFingerprint(row(1)),4,3,[reviewCandidate(row(3),"condense")])).toThrow();
+});

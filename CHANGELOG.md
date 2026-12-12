@@ -3,7 +3,38 @@
 Notable changes per release, newest first. Dates are ship dates unless a
 version is marked Unreleased.
 
-## [0.9.0] - Release preparation
+## [0.10.0] - Release preparation
+
+### Added — Collection Manager
+- Owner-specific recorded occupancy, optional capacity and location counts;
+  captured humans counted separately, unique species and variants, exact
+  instance search, overlapping roles and keeper explanations.
+- Conservative simultaneous duplicate evidence with shared manual reservations,
+  deployed/special/named/invested Pals, sole trait carriers, retained trait/move
+  coverage, and species combat, worker, breeding and collection keepers.
+- Cross-system protection from source-matched saved Solver and live Solver/IV
+  Lab dependencies, matching queue pins, confirmed Base Planner active/reserve
+  proposals, and explicit successful multi-station snapshots.
+- Distinct additional species/element reserve budgets, generic reserve, shortage
+  reporting, exact one-recipient condensation material reviews, storage
+  transfer review with manual free-slot budget and no duplicate counting.
+- Persistent local guided checklists and text export, original/current review
+  evidence, exact instance reconciliation and net observed occupancy changes.
+
+### Stabilization and scope
+- Pause duplicate suggestions on incomplete audits, failed refresh, malformed
+  planning records, missing source-bound dependencies and changed reserve policy.
+  Reconfirm edited Base Planner applicability. Never substitute missing IDs
+  or infer that a moved/missing Pal was successfully processed.
+- No automatic disposal, transfer or game save writes; no detection of hidden
+  upgrades, actual busy expedition Pals, partial condensation or free capacity.
+  Review current game values before acting. Reserve settings and draft reviews
+  are session-only. Checklists and station snapshots are local per exact source
+  label/owner, not universal world IDs.
+- Signed Windows draft packaging, security verification and the
+  [Collection Manager smoke gate](docs/COLLECTION-MANAGER.md) precede publication.
+
+## [0.9.0] - 2026-12-11
 
 ### Added — Expedition Planner
 - Versioned offline catalog of 18 normal/hard boss destinations, 211 item-route
@@ -45,7 +76,7 @@ version is marked Unreleased.
   session state, not synchronized or durable plans. Review actual game values
   and keeper selections before irreversible consumption.
 - Signed updater packaging, digest/Defender verification and real Windows smoke
-  testing are required before public release. Ship date is not yet established.
+  testing are required before public release.
 
 ## [0.8.0] - 2026-12-04
 
