@@ -3,6 +3,50 @@
 Notable changes per release, newest first. Dates are ship dates unless a
 version is marked Unreleased.
 
+## [0.9.0] - Release preparation
+
+### Added — Expedition Planner
+- Versioned offline catalog of 18 normal/hard boss destinations, 211 item-route
+  reward entries and 76 distinct reward items, with resource search and
+  difficulty, element and progression filters.
+- Firepower Intelligence ranks exact scoped Pal instances using estimated
+  passive-free stats and manual observed power. Known stat changes invalidate
+  observations; source changes reset mounted Planner state.
+- Squad Optimizer maximizes supplied firepower or minimizes deployment count
+  subject to route quotas, target and a 100-Pal maximum. Exclude party, workers,
+  other storage, manually reserved stock and sole trait carriers by default;
+  require one direct owner and allow manual busy-Pal holdouts.
+- Multi-Station Planner supports up to ten named drafts, editable priority,
+  scarce-element-first ordering and disjoint successful modeled allocations.
+  Failed diagnostic squads reserve nothing.
+- Resource Farming compares confirmed single-station alternatives using an
+  interpolated reported reward curve, cap-efficient deployment and manual
+  research adjustments. Grouped/unknown aggregate loot chances remain
+  unquantified. Transfer a ranked route and target into station planning.
+- Expedition Army Builder estimates higher-rank baseline power and fresh-copy
+  budgets (4/8/12/24, 48 total in the 1.0 reference), subtracts the power of
+  existing proposed materials, applies mandatory roster/keeper protections,
+  and forwards a representative missing-copy species recipe to Solver.
+
+### Stabilization
+- Require 20 Pals of any element for both World Tree routes; enforce headcount
+  in all optimizers independently of required type.
+- Require an explicitly selected Army recipient; prevent stale observed Pals
+  and current successful station members from appearing as material candidates.
+- Add unit and cross-feature regression coverage, exhaustive small-roster
+  optimization checks, and the [Windows smoke gate](docs/EXPEDITION-PLANNER.md).
+
+### Scope and release gate
+- No game save writes. Estimates are not exact native game values or guaranteed
+  rewards. Souls, Trust, Awakening, partial condensation progress, ranked
+  material credit, live expedition availability and research are not detected.
+  Station allocations are sequential heuristics, not globally optimal.
+  Observations, holdouts, unlock confirmations and station drafts are local
+  session state, not synchronized or durable plans. Review actual game values
+  and keeper selections before irreversible consumption.
+- Signed updater packaging, digest/Defender verification and real Windows smoke
+  testing are required before public release. Ship date is not yet established.
+
 ## [0.8.0] - 2026-12-04
 
 ### Added — Passive Library
