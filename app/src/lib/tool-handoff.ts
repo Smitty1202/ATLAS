@@ -13,7 +13,7 @@ export interface IvTargets {
 
 export interface SolverHandoff {
   destination: "solver";
-  source: "pal-intelligence" | "base-planner" | "passive-library";
+  source: "pal-intelligence" | "base-planner" | "passive-library" | "expedition-army";
   subject: HandoffSubject;
   requiredPassives: string[];
   pinnedCarrierId?: string;
