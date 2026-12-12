@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Exact release version on main (example: 0.8.0). Leave blank only when running an existing version tag.'
+        description: 'Exact release version on main (example: 0.9.0). Leave blank only when running an existing version tag.'
         required: false
         type: string
 

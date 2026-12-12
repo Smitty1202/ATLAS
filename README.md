@@ -14,7 +14,7 @@ opened **read-only**; ATLAS never writes Palworld save files.
 |---|---|
 | Product | Smitty's ATLAS |
 | Expansion | Advanced Tracking, Location, Analysis & Statistics |
-| Current version | 0.8.0 |
+| Current version | 0.9.0 |
 | Repository | <https://github.com/Smitty1202/ATLAS> |
 | Imported baseline | Pal Lab v1.10.1 (`e21ec37f643e2ca913cbf2de4f5898bc5fef70d5`) |
 
@@ -38,6 +38,27 @@ same UI as a browser app. The web deployment target for ATLAS is
 | ![World map](docs/screenshots/map.png) | ![Pal-dex](docs/screenshots/dex.png) |
 
 ## Features
+
+**Expedition Planner**
+- Offline, versioned reference library: 18 destinations, 76 reward items,
+  searchable boss gates, firepower, durations, elemental and headcount requirements.
+- Save-aware firepower rankings with baseline level, IV, species, condensation
+  and approximate Alpha effects; session-only manual observed-power overrides.
+- Minimum deployment and maximum firepower squads from a single owner's
+  protected roster, with exact instance selection, quotas and explicit shortfalls.
+- Concurrent planning for up to ten named stations, adjustable priority and
+  scarce-element-first ordering; successful modeled squads never reuse a Pal.
+- Resource farming comparisons for manually confirmed routes, using sampled
+  reward multipliers, manual research adjustments and estimated hourly yields;
+  forward a chosen route to Multi-Station Planner for fresh allocation.
+- Army Builder: current 1.0 fresh-copy condensation budgets, conservative
+  material candidates, projected net baseline power, and a representative
+  missing-copy breeding recipe handoff to Solver.
+- Plans are advisory, session-local, and read-only. Hidden enhancements,
+  live expedition assignment and unlock detection, exact loot rounding and
+  persistent station plans are not implemented. Multi-station allocation is
+  heuristic, not a global optimum. Verify against the game before deployment
+  or irreversible condensation. See [reference and smoke gate](docs/EXPEDITION-PLANNER.md).
 
 **Passive Library**
 - Browse the Pal-facing trait catalog by name, effect, rank, special tier,
@@ -151,9 +172,11 @@ browser. Revisit later and click **Restore** to reload the last save.
 2. Launch Smitty's ATLAS and point it at your Palworld save, or let it
    auto-detect the save.
 
-**SmartScreen note:** ATLAS is an unsigned community build, so Windows
-SmartScreen may warn on first run. Click **More info -> Run anyway**. Release
-builds can include a **VirusTotal** link so you can verify the binary yourself.
+**Windows security note:** Community installers may lack Windows Authenticode
+signing; Tauri updater signatures are a separate verification mechanism. Download
+only from the official repository, verify the published SHA-256 digest, scan
+with Microsoft Defender and review any security warnings before installing.
+Do not bypass malware detections. See [updater documentation](docs/UPDATER.md).
 
 ### Where is my save?
 
@@ -195,8 +218,11 @@ stored unless you explicitly opt into the OS credential vault.
 
 ## What's New
 
-ATLAS **0.6.1** adds reusable named Passive Trait presets to the Breeding Planner,
-including local persistence, preset management, and JSON import/export between installations.
+ATLAS **0.9.0** introduces the Expedition Planner: destination reference,
+firepower intelligence, protected squad and multi-station planning, resource
+farming comparisons and expedition army development. See the
+[Expedition Planner documentation](docs/EXPEDITION-PLANNER.md) for scope and
+validation requirements.
 
 Older entries in [`CHANGELOG.md`](CHANGELOG.md) are inherited Pal Lab release
 history from the imported upstream baseline and remain historically accurate.
