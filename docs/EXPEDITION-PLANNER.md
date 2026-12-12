@@ -26,7 +26,7 @@ research effects, maximum reward caps or probability simulations in Phase 1.
 - Verify 18 destinations, nine standard and nine hard boss routes.
 - Search Crude Oil: Sakura, Feybreak, and hard Moonflower.
 - Select World Tree Holy Water: two routes. Hard filter: one.
-- Verify Dragon quota on Sunreach and its hard counterpart; no quota on World Tree.
+- Verify Dragon quota on Sunreach and its hard counterpart; 20 Pals of any element on both World Tree routes.
 - Try unmatched filters, reset, sort, and select different routes.
 - Compare amounts and requirements in-game before using later allocation logic.
 - No game save edits; no claims that a boss or expedition is unlocked.
@@ -60,7 +60,7 @@ research effects, maximum reward caps or probability simulations in Phase 1.
 
 ## Phase 5 — resource farming comparison
 - Published sampled reward curve: https://palpedia.com/guides/expeditions (checked December 11, 2026); linear interpolation between sampled points, 10x cap before research. Not native curve extraction. Compare continuous reward midpoint × listed chance × interpolated multiplier per modeled hour. Effective research inputs manually entered, 0–35% each; no automatic research detection. Default 0%. No stack rounding, minimum-drop, grouped-roll, or downtime simulation.
-- Compare independent single-station alternatives, cap-efficient minimum squad for best modeled multiplier. Only manually confirmed unlocked routes with modeled-ready squads and known reward chances rank by hourly proxy. Unknown aggregate World Tree chances remain unquantified. No claim of exact expected yield, global multi-station resource optimum, or game availability. Verify World Tree headcount in game: Palpedia reports any 20, while PalDB lists no required type; catalog currently models no element quota.
+- Compare independent single-station alternatives, cap-efficient minimum squad for best modeled multiplier. Only manually confirmed unlocked routes with modeled-ready squads and known reward chances rank by hourly proxy. Unknown aggregate World Tree chances remain unquantified. No claim of exact expected yield, global multi-station resource optimum, or game availability. Both World Tree routes now model 20 Pals of any element (see stabilization correction below).
 - Confirmations scoped to owner in the mounted shared squad/stations/farming panel; reset on source change or exit from shared panel. Add an eligible ranked alternative as a station draft with target and cap; recompute on transition to stations, not a fixed allocation. Other stations can change feasibility. Does not persist inputs or confirmations.
 - Smoke: confirm known Crude Oil routes; verify order and research inputs, compare a capped squad against an underpowered one, ensure locked and grouped entries never rank, switch owner, transfer to station planner, and review duplicate-free allocation. Compare against in-game output before trusting estimates.
 
@@ -70,3 +70,18 @@ research effects, maximum reward caps or probability simulations in Phase 1.
 - Army always uses default roster safeguards regardless of other Planner settings. Fodder requires existing condensation keeper-core safe classification, same species/direct owner, unranked non-Alpha Palbox location, no shared reservation, sole-carrier status, holdout, observed power or unknown estimate. All traits (including negative and unknown) and equipped moves on proposed material candidates must survive in non-material peers. This is conservative guidance, not a guarantee of no loss. One hypothetical project; proposals may overlap across independent projects. Review actual condenser preview and hidden upgrades before irreversible consumption.
 - Missing fresh-copy budget opens one representative Solver species recipe with no required passives, switching to selected owner when necessary. No automatic solving, mass-production queue, save write or batch cost estimate.
 - Smoke: select rank 2 to 4 (36 copies), check material exclusions and exact instance links, compare baseline net gain, change owner/element/species, inspect Solver handoff and no required passives. Validate against in-game condenser before use.
+
+## Phase 7 — integration and stabilization
+- Cross-check World Tree gates: https://aleroth.tv/en/palworld/construction/pal/Expedition lists None x20, and https://palpedia.com/guides/expeditions explicitly lists any 20 for both destinations. Model a positive count independently of type. Still verify actual game requirements. Verdant Hollow has no minimum count in this data.
+- Reset mounted planner state synchronously when the save source label changes. Same source label reused for another world is not a universal world identity. Owner changes recompute all station drafts; farming and army detail selection reset.
+- Army requires explicit exact recipient selection; stale recipients are not silently replaced. Previously observed power copies remain excluded from material budgets even when observation is stale. Current successful modeled station members are excluded as materials (not upgrade targets); invalid/failed drafts reserve nothing. All in-game busy Pals still require manual holdout.
+- Integrated tests cover 20-any headcount, shared protection and live scope, planned material exclusion, and exhaustive comparison of small single-quota squads against the optimizer. Automated tests are not Windows UI or game calibration.
+
+## Release smoke gate (Windows)
+1. Confirm About version and load a real local or remote save. Check destination filter, route details, World Tree count, and narrow-window readability.
+2. Compare unenhanced Pals' actual expedition power with baseline; enter observed values and verify stale flags after known stat changes.
+3. Compare minimum/maximum squads; verify selected owner and exclusions. Hold out a busy Pal. Switch tabs, then switch source and confirm reset.
+4. Build two stations, compare both ordering strategies, and verify only successful squads reserve distinct Pals. Try a quota shortfall.
+5. Confirm a known unlocked route, compare resource estimates, research adjustments, and append a farming draft. Verify grouped rewards stay unranked.
+6. Choose exact Army recipient, verify 2→4 fresh-copy budget and protected material exclusions including successful station members. Open Solver with no required passives. Do not actually consume Pals merely to test ATLAS.
+7. Check existing Base Planner template confirmation, Passive Library preset/trait protections, Solver and updater. Verify signed installer digest, Defender scan, and manual smoke before publishing.

@@ -37,10 +37,10 @@ export interface SquadResult {members:FirepowerRow[];power:number;matching:numbe
  * the first prefix reaching target therefore uses the minimum number of Pals.
  * Exact for the supplied scores, not for unobserved in-game enhancements. */
 export function optimizeSquad(rows:readonly FirepowerRow[],route:Pick<ExpeditionRoute,"element"|"count"|"firepower">,mode:SquadMode,target=route.firepower,limit=100):SquadResult{
- if(!Number.isSafeInteger(limit)||limit<1||limit>100||!Number.isSafeInteger(target)||target<route.firepower||target<1||!Number.isSafeInteger(route.count)||route.count<0||(!route.element&&route.count!==0))throw Error("Invalid squad requirements.");
+ if(!Number.isSafeInteger(limit)||limit<1||limit>100||!Number.isSafeInteger(target)||target<route.firepower||target<1||!Number.isSafeInteger(route.count)||route.count<0||route.count>100||(route.element!==null&&route.count===0))throw Error("Invalid squad requirements.");
  const sorted=[...new Map(rows.filter(r=>!r.pal.is_human&&r.elements.length>0&&r.power!==null&&Number.isSafeInteger(r.power)&&r.power>0&&r.power<=Math.floor(Number.MAX_SAFE_INTEGER/100)).map(r=>[r.id,r])).values()].sort((a,b)=>b.power!-a.power!||a.id.localeCompare(b.id));
- const matching=route.element?sorted.filter(r=>r.elements.includes(route.element!)):[];
- const required=route.element?route.count:0;
+ const required=route.count;
+ const matching=route.element?sorted.filter(r=>r.elements.includes(route.element!)):required>0?sorted:[];
  const chosen=matching.slice(0,Math.min(required,limit));
  const seen=new Set(chosen.map(r=>r.id));
  let power=chosen.reduce((n,r)=>n+r.power!,0);
@@ -50,7 +50,7 @@ export function optimizeSquad(rows:readonly FirepowerRow[],route:Pick<Expedition
   if(seen.has(r.id))continue;
   chosen.push(r);seen.add(r.id);power+=r.power!;
  }
- const matchCount=route.element?chosen.filter(r=>r.elements.includes(route.element!)).length:0;
+ const matchCount=route.element?chosen.filter(r=>r.elements.includes(route.element!)).length:required>0?chosen.length:0;
  const quotaMet=matchCount>=required,targetMet=power>=target;
  return {members:chosen,power,matching:matchCount,availableMatching:matching.length,target,limit,quotaMet,targetMet,status:!chosen.length?"empty":!quotaMet?"quota-shortfall":!targetMet?"shortfall":"ready",estimated:chosen.filter(r=>r.source==="estimated").length,observed:chosen.filter(r=>r.source==="observed").length};
 }
