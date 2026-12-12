@@ -1,5 +1,5 @@
 import type {CollectionAudit,CollectionRow} from "./collection-audit";
-import {buildCleanupProject,cleanupFingerprint,type ReviewedCandidate,type CleanupAction} from "./collection-cleanup";
+import {buildCleanupProject,cleanupFingerprint,type ReviewedCandidate} from "./collection-cleanup";
 import type {ContainerKind} from "./types";
 
 export const CHECKLIST_KEY="atlas.collection.cleanupChecklist.v1";
