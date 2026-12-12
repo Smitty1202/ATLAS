@@ -45,3 +45,9 @@ research effects, maximum reward caps or probability simulations in Phase 1.
 - Manual in-game individual expedition power overrides estimates for the current mounted view/session, survives tab toggles, and is cleared when save source changes or leaving Expedition Planner. Known stat fingerprint changes invalidate observations; unseen upgrades require manual recheck.
 - Test scope, known and unknown species, filter/paging, exact instance links, one observed value, known rank/level changes, and switching save source. Compare baseline values against unenhanced Pals in-game before treating estimates as calibrated.
 - Roster totals include all scoped stock, including base and party. No deployability, allocation, exact native enhancements, or reward estimates yet.
+
+## Phase 3 — single-station squad optimization
+- Exact single-quota selection for supplied scores: select the strongest quota members first, then fill descending power. Minimum mode stops at the first feasible prefix reaching the requested target; maximum fills the chosen limit (up to 100). Infeasible outcomes are diagnostics, not valid squads. No modeled reward cap or rate yet.
+- Require an explicit directly owned player inventory in multi-player scope. Default exclude party, base workers, other storage, shared breeding reservations and sole scoped trait carriers. Enabled protection data must be loaded before recommendations. Guild-only stock is never deployable. Unknown power/element excluded.
+- Observations and manual holdouts are shared across Planner tabs for the mounted session; clear on save change. Busy expedition assignment is not detected. Hold out a proposed member to recompute. Verify real deployability and route unlock in-game.
+- Smoke: pick a route, compare minimum and maximum modes, check quota and cap, hold out a member, confirm protection exclusions, try impossible quota and high target, change owner, verify observations survive tab toggles.
