@@ -6,16 +6,19 @@ import {buildFirepowerRoster,makeObservation,type FirepowerObservations} from ".
 import {PalIcon} from "../../components/primitives";
 import {containerLabel} from "../../lib/ui";
 import SquadPanel from "./squad-panel";
+import {newStation,type StationDraft,type StationStrategy} from "../../lib/expedition-stations";
 const field="rounded-md border border-line bg-abyss px-3 py-2 text-sm text-ink";
 const btn="rounded-md border border-line px-3 py-1.5 text-xs text-ink-dim hover:border-amber/60 hover:text-amber disabled:opacity-40";
 const fmt=(n:number|null)=>n===null?"—":n.toLocaleString();
-export default function FirepowerPanel({mode,routeId}:{mode:"library"|"firepower"|"squad";routeId:string}){
+export default function FirepowerPanel({mode,routeId}:{mode:"library"|"firepower"|"squad"|"stations";routeId:string}){
  const {saveSummary,saveDir,playerScope,requestDex}=useAppState();
  const [species,setSpecies]=useState<SpeciesEntry[]|null>(null);
  const [error,setError]=useState("");
  const [retry,setRetry]=useState(0);
  const [observed,setObserved]=useState<FirepowerObservations>({});
  const [held,setHeld]=useState<string[]>([]);
+ const [drafts,setDrafts]=useState<StationDraft[]>(()=>[newStation("1",routeId,"Station 1")]);
+ const [strategy,setStrategy]=useState<StationStrategy>("priority");
  const [query,setQuery]=useState("");
  const [element,setElement]=useState("all");
  const [location,setLocation]=useState("all");
@@ -26,7 +29,7 @@ export default function FirepowerPanel({mode,routeId}:{mode:"library"|"firepower
  useEffect(()=>{let live=true;setError("");invoke<SpeciesEntry[]>("paldex_species").then(x=>{if(live)setSpecies(x);}).catch(e=>{if(live)setError(String(e));});return()=>{live=false;};},[retry]);
  // World changes clear all manual observations rather than leaking a value to
  // another source. Scope changes do not alter exact instance observations.
- useEffect(()=>{setObserved({});setHeld([]);setSelected("");setInput("");setInputError("");},[saveDir]);
+ useEffect(()=>{setObserved({});setHeld([]);setDrafts([newStation("1",routeId,"Station 1")]);setStrategy("priority");setSelected("");setInput("");setInputError("");},[saveDir]);
  const roster=useMemo(()=>buildFirepowerRoster(saveSummary,playerScope,species??[],observed),[saveSummary,playerScope,species,observed]);
  const rows=roster.filter(r=>(element==="all"||r.elements.includes(element))&&(location==="all"||r.pal.container_kind===location)&&[r.name,r.pal.nickname??"",r.id].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
  const maxPage=Math.max(0,Math.ceil(rows.length/40)-1),activePage=Math.min(page,maxPage);
@@ -35,7 +38,7 @@ export default function FirepowerPanel({mode,routeId}:{mode:"library"|"firepower
  const best100=counted.slice(0,100).reduce((n,r)=>n+(r.power??0),0);
  function apply(){if(!detail)return;try{if(!/^\d+$/.test(input.trim()))throw Error("Enter the whole-number value shown in-game.");const entry=makeObservation(detail.pal,Number(input));setObserved(o=>({...o,[detail.id]:entry}));setInputError("");}catch(e){setInputError(e instanceof Error?e.message:String(e));}}
  if(mode==="library")return null;
- if(mode==="squad")return <SquadPanel key={saveDir} roster={roster} routeId={routeId} held={held} setHeld={setHeld}/>;
+ if(mode==="squad"||mode==="stations")return <><div className="space-y-2">{error&&<p role="alert" className="text-bad text-sm">Species catalog unavailable: {error} <button className={btn} onClick={()=>setRetry(x=>x+1)}>Retry</button></p>}</div><SquadPanel key={saveDir} roster={roster} routeId={routeId} held={held} setHeld={setHeld} multi={mode==="stations"} drafts={drafts} setDrafts={setDrafts} strategy={strategy} setStrategy={setStrategy} rosterReady={species!==null}/></>;
  if(!saveSummary)return <section className="rounded-lg border border-line bg-panel p-4"><h2 className="font-display font-semibold">Firepower Intelligence</h2><p className="text-sm text-ink-dim">Load a save to rank your Pals.</p></section>;
  return <section className="rounded-lg border border-line bg-panel p-4 space-y-3"><h2 className="font-display font-semibold">Firepower Intelligence</h2><p className="text-sm text-ink-dim">Baseline estimates use level, potential, condensation, species and an approximate Alpha HP bonus. Souls, Trust and Awakening are not read. Passives do not count. Enter the individual expedition firepower displayed by the game to replace an estimate for this session.</p><p className="text-xs text-amber">Roster strength is not deployable strength: includes party, workers and protected stock. Active expedition assignments are not detected. A 100-Pal total ignores element quotas and availability; use Squad Optimizer for a constrained recommendation.</p>{saveSummary.warnings.length>0&&<p className="text-xs text-amber">Save parser warnings may affect coverage.</p>}
  {error&&<p role="alert" className="text-bad text-sm">Species catalog unavailable: {error} <button className={btn} onClick={()=>setRetry(x=>x+1)}>Retry</button></p>}{species===null&&!error&&<p className="text-sm text-ink-faint">Loading species stats…</p>}
