@@ -14,7 +14,7 @@ opened **read-only**; ATLAS never writes Palworld save files.
 |---|---|
 | Product | Smitty's ATLAS |
 | Expansion | Advanced Tracking, Location, Analysis & Statistics |
-| Current version | 0.9.0 |
+| Current version | 0.10.0 |
 | Repository | <https://github.com/Smitty1202/ATLAS> |
 | Imported baseline | Pal Lab v1.10.1 (`e21ec37f643e2ca913cbf2de4f5898bc5fef70d5`) |
 
@@ -39,6 +39,23 @@ same UI as a browser app. The web deployment target for ATLAS is
 
 ## Features
 
+**Collection Manager**
+- Direct-owner recorded Palbox occupancy, optional manual capacity, searchable
+  exact instances, species/variant coverage and overlapping role evidence.
+- Conservative keeper core protects recorded traits, moves, IV/gender coverage,
+  named/special/invested copies, deployed Pals and shared manual reservations.
+- Protect exact saved and live breeding dependencies, queue pins, proposed
+  workforce/reserve matches and explicitly saved successful station allocations.
+- Additional distinct species/element reserves and a general baseline power
+  reserve; report shortages without implying live assignments.
+- Review exact same-species condensation materials and dimensional-storage
+  transfers with no double counting, one recipient at a time, manual free space.
+- Save local guided checklists, re-evaluate current evidence, export review text
+  and report observed occupancy changes without inferring action completion.
+- No automatic removal or save writes. Failed/partial audits pause review;
+  verify real capacity, active assignments, hidden upgrades and game rules.
+  See [Collection Manager and Windows smoke gate](docs/COLLECTION-MANAGER.md).
+
 **Expedition Planner**
 - Offline, versioned reference library: 18 destinations, 76 reward items,
   searchable boss gates, firepower, durations, elemental and headcount requirements.
@@ -56,7 +73,8 @@ same UI as a browser app. The web deployment target for ATLAS is
   missing-copy breeding recipe handoff to Solver.
 - Plans are advisory, session-local, and read-only. Hidden enhancements,
   live expedition assignment and unlock detection, exact loot rounding and
-  persistent station plans are not implemented. Multi-station allocation is
+  persistent station drafts are not implemented; explicit successful station
+  snapshots can be saved for Collection Manager protection. Multi-station allocation is
   heuristic, not a global optimum. Verify against the game before deployment
   or irreversible condensation. See [reference and smoke gate](docs/EXPEDITION-PLANNER.md).
 
@@ -218,11 +236,11 @@ stored unless you explicitly opt into the OS credential vault.
 
 ## What's New
 
-ATLAS **0.9.0** introduces the Expedition Planner: destination reference,
-firepower intelligence, protected squad and multi-station planning, resource
-farming comparisons and expedition army development. See the
-[Expedition Planner documentation](docs/EXPEDITION-PLANNER.md) for scope and
-validation requirements.
+ATLAS **0.10.0** introduces Collection Manager: recorded inventory audit,
+cross-system keeper protection, configurable reserve targets, exact cleanup
+projects, and persistent guided checklists that reconcile against refreshed
+save evidence. See the [Collection Manager documentation](docs/COLLECTION-MANAGER.md)
+for limitations and the Windows smoke gate.
 
 Older entries in [`CHANGELOG.md`](CHANGELOG.md) are inherited Pal Lab release
 history from the imported upstream baseline and remain historically accurate.

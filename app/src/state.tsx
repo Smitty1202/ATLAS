@@ -292,6 +292,8 @@ export interface AppState {
   booting: boolean;
   /** Last load error message, or null. */
   saveError: string | null;
+  /** Last watcher/manual refresh was unsuccessful; last-good roster retained. */
+  saveRefreshError: boolean;
   /** Per-species owned tally derived from `saveSummary` (null when no save). */
   roster: RosterCounts | null;
   /**
@@ -442,6 +444,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [passiveHistoryError,setPassiveHistoryError]=useState("");
   const [saveLoading, setSaveLoading] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [saveRefreshError,setSaveRefreshError]=useState(false);
   const [lastSaveDir, setLastSaveDir] = useState<string>(readLastSaveDir);
   const [view, setView] = useState<View>("save");
   const [toolHandoff, setToolHandoff] = useState<ToolHandoff | null>(null);
@@ -593,6 +596,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     if (!trimmed) return;
     setSaveLoading(true);
     setSaveError(null);
+    setSaveRefreshError(false);
     try {
       // Save-source dispatch by sentinel: `sftp://…` -> the live SSH session
       // (established earlier by `sftp_connect`); `xbox://<wgsDir>#<saveId>` ->
@@ -672,11 +676,13 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       // the newly loaded world or be attributed to its discovery history.
       if(saveDirRef.current!==dir)return;
       setSaveSummary(summary);
+      setSaveRefreshError(false);
       observePassives(dir,summary);
       pushRecent(dir, summary);
       showToast("Save reloaded");
     } catch {
-      // A transient read (mid-write) failure keeps the last-good summary.
+      // Keep last-good roster visible, but flag failed refresh for cleanup review.
+      if(saveDirRef.current===dir)setSaveRefreshError(true);
     }
   }, [pushRecent, showToast, observePassives]);
 
@@ -684,6 +690,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     setSaveSummary(null);
     setSaveDir("");
     setSaveError(null);
+    setSaveRefreshError(false);
     setPlayerScopeState("all");
     setScopePromptOpen(false);
     if (caps.watchSave) {
@@ -877,6 +884,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       saveLoading,
       booting,
       saveError,
+      saveRefreshError,
       roster,
       playerScope,
       setPlayerScope,
@@ -936,6 +944,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       saveLoading,
       booting,
       saveError,
+      saveRefreshError,
       roster,
       playerScope,
       setPlayerScope,

@@ -9,7 +9,7 @@ import {allocateCollectionReserves,validReserveTargets,type ReserveTarget,type R
 export type CollectionRole="collection"|"combat"|"worker"|"breeding"|"expedition"|"deployed"|"protected";
 export type CollectionStatus="keep"|"review"|"duplicate"|"unverified";
 export interface CollectionRow {id:string;pal:OwnedPal;name:string;roles:CollectionRole[];status:CollectionStatus;reasons:string[];power:number|null;}
-export interface CollectionAudit {owner:string;rows:CollectionRow[];speciesCount:number;locations:Partial<Record<ContainerKind,number>>;palboxHumans:number;unknownOwnerCount:number;warnings:string[];reviewBlocked:boolean;reserveAllocations:ReserveAllocation[];}
+export interface CollectionAudit {owner:string;rows:CollectionRow[];speciesCount:number;locations:Partial<Record<ContainerKind,number>>;palboxHumans:number;unknownOwnerCount:number;warnings:string[];reviewBlocked:boolean;reserveAllocations:ReserveAllocation[];reservePolicy:string;}
 export const COLLECTION_ROLES:CollectionRole[]=["collection","combat","worker","breeding","expedition","deployed","protected"];
 export const COLLECTION_STATUSES:CollectionStatus[]=["keep","review","duplicate","unverified"];
 export interface CollectionOptions {expeditionReserve:number;reserved:ReadonlySet<string>;commitments?:CommitmentReport;reserveTargets?:readonly ReserveTarget[];}
@@ -91,7 +91,7 @@ export function auditCollection(save:SaveSummary,owner:string,species:readonly S
    else{r.status="review";r.reasons.push("Review manually; not included in the duplicate budget.");}
   }
  }
- return {owner,rows,speciesCount:groups.size,locations,palboxHumans:owned.filter(p=>p.is_human&&p.container_kind==="Palbox").length,unknownOwnerCount:[...unique.values()].filter(p=>!p.owner_player_uid).length,warnings,reviewBlocked,reserveAllocations:explicit.allocations};
+ return {owner,rows,speciesCount:groups.size,locations,palboxHumans:owned.filter(p=>p.is_human&&p.container_kind==="Palbox").length,unknownOwnerCount:[...unique.values()].filter(p=>!p.owner_player_uid).length,warnings,reviewBlocked,reserveAllocations:explicit.allocations,reservePolicy:JSON.stringify([options.expeditionReserve,options.reserveTargets??[]])};
 }
 export function filterCollection(rows:readonly CollectionRow[],query:string,status:CollectionStatus|"all",role:CollectionRole|"all",location:ContainerKind|"all",traitNames:ReadonlyMap<string,string>):CollectionRow[]{
  const needle=query.trim().toLowerCase();
